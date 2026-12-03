@@ -55,9 +55,9 @@ class HALEncoderConfig:
     """Konfiguracja enkodera w formacie HAL."""
 
     enabled: bool = True
-    clk_gpio: int = 0
+    clk_gpio: int = 26
     dt_gpio: int = 15
-    sw_gpio: int = 26
+    sw_gpio: int = 0
     pull: str = "up"
     debounce: int = 5
     scroll_speed: int = 2

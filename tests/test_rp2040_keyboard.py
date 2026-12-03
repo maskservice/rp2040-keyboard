@@ -182,7 +182,7 @@ def _run_circuitpython_firmware(source: str, drive_step):
 
 def _drive_encoder_and_switch_scenario(step: int, clock: dict, pins: dict[int, object]) -> None:
     """Simulate CW cycle, CCW cycle, contact bounce, SW6 press, and ENC_SW middle-click."""
-    # Gray code (CLK=GP0, DT=GP15): rest is (True, True) == 3
+    # Gray code (CLK=GP26, DT=GP15): rest is (True, True) == 3
     # CW full cycle: 3 -> 1 -> 0 -> 2 -> 3
     # CCW full cycle: 3 -> 2 -> 0 -> 1 -> 3
     # Bounce: 3 -> 1 -> 3 -> 1 -> 3
@@ -203,14 +203,14 @@ def _drive_encoder_and_switch_scenario(step: int, clock: dict, pins: dict[int, o
     }
     if step in seq:
         clk_val, dt_val = seq[step]
-        pins[0].value = clk_val
+        pins[26].value = clk_val
         pins[15].value = dt_val
         clock["t"] += 0.01  # exceed ENCODER_DEBOUNCE_MS between full cycles
 
     if step == 30:
-        pins[26].value = False  # ENC_SW press
+        pins[0].value = False   # ENC_SW press
     elif step == 32:
-        pins[26].value = True   # ENC_SW release
+        pins[0].value = True    # ENC_SW release
     elif step == 35:
         pins[1].value = False   # SW6 (GP1 -> Ctrl+Alt+1 / head-deflate) press
     elif step == 37:
@@ -254,9 +254,9 @@ def test_panel9_pinout_consistency_across_firmware_and_hal():
     key_matches = re.findall(r"\(board\.GP(\d+),\s*(Keycode\.[A-Z]+)\)", code_source)
     assert [int(gp) for gp, _ in key_matches] == EXPECTED_PANEL9_SWITCHES
     assert [kc for _, kc in key_matches] == EXPECTED_PANEL9_KEYCODES
-    assert "ENCODER_CLK_PIN = board.GP0" in code_source
+    assert "ENCODER_CLK_PIN = board.GP26" in code_source
     assert "ENCODER_DT_PIN = board.GP15" in code_source
-    assert "ENCODER_SW_PIN = board.GP26" in code_source
+    assert "ENCODER_SW_PIN = board.GP0" in code_source
     assert "Mouse.MIDDLE_BUTTON" in code_source
 
     hal_cfg = toml.loads((REPO_ROOT / "hal" / "hal_config.toml").read_text(encoding="utf-8"))
@@ -266,14 +266,14 @@ def test_panel9_pinout_consistency_across_firmware_and_hal():
         switches = [cfg["switches"][f"switch_{i}"] for i in range(1, 10)]
         assert [s["gpio"] for s in switches] == EXPECTED_PANEL9_SWITCHES
         assert [s["keycode"] for s in switches] == EXPECTED_PANEL9_KEYCODES
-        assert cfg["encoder"]["clk_gpio"] == 0
+        assert cfg["encoder"]["clk_gpio"] == 26
         assert cfg["encoder"]["dt_gpio"] == 15
-        assert cfg["encoder"]["sw_gpio"] == 26
+        assert cfg["encoder"]["sw_gpio"] == 0
         assert cfg["encoder"]["middle_click"] is True
 
 
 def test_static_firmware_handles_nonsequential_gp0_gp15_and_middle_click():
-    """Static code.py must survive rotaryio ValueError on GP0/GP15 and decode CW/CCW."""
+    """Static code.py must survive rotaryio ValueError on GP26/GP15 and decode CW/CCW."""
     code_path = REPO_ROOT / "rp2040_keyboard" / "firmware" / "code.py"
     code_source = code_path.read_text(encoding="utf-8")
     result = _run_circuitpython_firmware(code_source, _drive_encoder_and_switch_scenario)
@@ -285,7 +285,7 @@ def test_static_firmware_handles_nonsequential_gp0_gp15_and_middle_click():
 
 
 def test_generated_firmware_handles_nonsequential_gp0_gp15_and_20ms_debounce():
-    """Generated code.py must survive rotaryio ValueError on GP0/GP15 and decode CW/CCW."""
+    """Generated code.py must survive rotaryio ValueError on GP26/GP15 and decode CW/CCW."""
     from rp2040_keyboard.firmware import EncoderConfig, KeyConfig, PadConfig, generate_code_py
 
     keys = [
@@ -293,9 +293,9 @@ def test_generated_firmware_handles_nonsequential_gp0_gp15_and_20ms_debounce():
         for gp, kc in zip(EXPECTED_PANEL9_SWITCHES, EXPECTED_PANEL9_KEYCODES)
     ]
     encoder = EncoderConfig(
-        clk_gpio=0,
+        clk_gpio=26,
         dt_gpio=15,
-        sw_gpio=26,
+        sw_gpio=0,
         scroll_speed=2,
         middle_click=True,
         debounce_ms=5,

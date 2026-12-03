@@ -32,9 +32,9 @@ from .hal_models import (
 class HALConfigManager:
     """Menadżer konfiguracji HAL."""
 
-    DEFAULT_ENCODER_CLK: int = 0
+    DEFAULT_ENCODER_CLK: int = 26
     DEFAULT_ENCODER_DT: int = 15
-    DEFAULT_ENCODER_SW: int = 26
+    DEFAULT_ENCODER_SW: int = 0
     
     def __init__(self, project_root: Optional[Path] = None):
         self.project_root = project_root or Path(__file__).parent.parent
