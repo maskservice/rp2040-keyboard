@@ -293,12 +293,12 @@ HTML_RESPONSE = '''
                     <tr><td>SW1</td><td>GP14</td><td>Ctrl+Alt+6</td><td>Głowa + (head-inflate)</td></tr>
                     <tr><td>SW2</td><td>GP6</td><td>Ctrl+Alt+2</td><td>LP +5 (lp-pwm-plus5)</td></tr>
                     <tr><td>SW3</td><td>GP7</td><td>Ctrl+Alt+3</td><td>LP +10 (lp-pwm-plus10)</td></tr>
-                    <tr><td>SW4</td><td>GP8</td><td>Ctrl+Alt+4</td><td>AL START (al-start)</td></tr>
+                    <tr><td>SW4</td><td>GP8</td><td>Ctrl+Alt+4</td><td>WC (wc-press)</td></tr>
                     <tr><td>SW5</td><td>GP5</td><td>Ctrl+Alt+5</td><td>LP Upust (lp-bleed)</td></tr>
                     <tr><td>SW6</td><td>GP1</td><td>Ctrl+Alt+1</td><td>Głowa - (head-deflate)</td></tr>
                     <tr><td>SW7</td><td>GP4</td><td>Ctrl+Alt+7</td><td>LP -5 (lp-pwm-minus5)</td></tr>
                     <tr><td>SW8</td><td>GP3</td><td>Ctrl+Alt+8</td><td>LP -10 (lp-pwm-minus10)</td></tr>
-                    <tr><td>SW9</td><td>GP2</td><td>Ctrl+Alt+9</td><td>AL STOP (al-stop)</td></tr>
+                    <tr><td>SW9</td><td>GP2</td><td>Ctrl+Alt+9</td><td>SC (sc-bleed)</td></tr>
                 </table>
                 
                 <h3>Enkoder obrotowy (J1 RJ45) → Emulacja myszki</h3>
