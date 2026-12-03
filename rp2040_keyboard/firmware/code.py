@@ -50,7 +50,7 @@ ENCODER_DT_PIN = board.GP15    # Encoder B (DT, MTE J2.4 -> panel9 J1.4)
 ENCODER_SW_PIN = board.GP0     # Encoder push button (SW, MTE J2.6 -> panel9 J1.6)
 
 # Parametry scroll i debounce
-SCROLL_SPEED = 2              # Ilość kroków scrolla na tick enkodera
+SCROLL_SPEED = 1              # 1 krok scrolla HID na jedną zapadkę enkodera
 RELEASE_DEBOUNCE_MS = 20      # Zwolnij przycisk dopiero po 20ms ciągłego braku GND
 ENCODER_DEBOUNCE_MS = 5       # Minimalny odstęp raportu enkodera (ms)
 ENCODER_IDLE_RESET_MS = 150   # Reset niepełnego kroku po powrocie do spoczynku (11)

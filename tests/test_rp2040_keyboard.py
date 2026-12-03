@@ -257,6 +257,7 @@ def test_panel9_pinout_consistency_across_firmware_and_hal():
     assert "ENCODER_CLK_PIN = board.GP26" in code_source
     assert "ENCODER_DT_PIN = board.GP15" in code_source
     assert "ENCODER_SW_PIN = board.GP0" in code_source
+    assert "SCROLL_SPEED = 1" in code_source
     assert "Mouse.MIDDLE_BUTTON" in code_source
 
     hal_cfg = toml.loads((REPO_ROOT / "hal" / "hal_config.toml").read_text(encoding="utf-8"))
@@ -269,6 +270,7 @@ def test_panel9_pinout_consistency_across_firmware_and_hal():
         assert cfg["encoder"]["clk_gpio"] == 26
         assert cfg["encoder"]["dt_gpio"] == 15
         assert cfg["encoder"]["sw_gpio"] == 0
+        assert cfg["encoder"]["scroll_speed"] == 1
         assert cfg["encoder"]["middle_click"] is True
 
 
@@ -278,7 +280,7 @@ def test_static_firmware_handles_nonsequential_gp0_gp15_and_middle_click():
     code_source = code_path.read_text(encoding="utf-8")
     result = _run_circuitpython_firmware(code_source, _drive_encoder_and_switch_scenario)
 
-    assert result["mouse_moves"] == [2, -2]
+    assert result["mouse_moves"] == [1, -1]
     assert result["mouse_presses"] == [4]
     assert result["mouse_releases"] == [4]
     assert (0xE0, 0xE2, 0x1E) in result["key_presses"]  # SW6 -> Ctrl+Alt+1 (head-deflate)
@@ -296,7 +298,7 @@ def test_generated_firmware_handles_nonsequential_gp0_gp15_and_20ms_debounce():
         clk_gpio=26,
         dt_gpio=15,
         sw_gpio=0,
-        scroll_speed=2,
+        scroll_speed=1,
         middle_click=True,
         debounce_ms=5,
     )
@@ -305,7 +307,7 @@ def test_generated_firmware_handles_nonsequential_gp0_gp15_and_20ms_debounce():
 
     assert code.count("RELEASE_DEBOUNCE_MS = 20") == 1
     result = _run_circuitpython_firmware(code, _drive_encoder_and_switch_scenario)
-    assert result["mouse_moves"] == [2, -2]
+    assert result["mouse_moves"] == [1, -1]
     assert result["mouse_presses"] == [4]
     assert result["mouse_releases"] == [4]
     assert (0xE0, 0xE2, 0x1E) in result["key_presses"]
