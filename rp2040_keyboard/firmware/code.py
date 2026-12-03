@@ -6,7 +6,7 @@ RP2040-Zero HID Keypad + Encoder Mouse (panel9 PCB)
 Hardware (zgodny z maskservice/viewer/artifacts/pcb/panel9.kicad_pcb):
   - Waveshare RP2040-Zero (lub kompatybilny RP2040-One)
   - 9x switch buttons → GP14, GP6, GP7, GP8, GP5, GP1, GP4, GP3, GP2
-  - 1x rotary encoder z przyciskiem (J1 RJ45) → GP0 (ENC_A/CLK), GP15 (ENC_B/DT), GP26 (ENC_SW)
+  - 1x rotary encoder z przyciskiem (J1 RJ45 ↔ MTE v100 J2 1:1) → GP26 (ENC_A/CLK, J1.2), GP15 (ENC_B/DT, J1.4), GP0 (ENC_SW, J1.6)
 
 Firmware: CircuitPython 9.x/10.x + adafruit_hid
 
@@ -44,10 +44,10 @@ KEY_PINS = [
 ]
 
 
-# Enkoder obrotowy (J1 RJ45: pin 6=ENC_A, pin 4=ENC_B, pin 2=ENC_SW)
-ENCODER_CLK_PIN = board.GP0    # Encoder A (CLK)
-ENCODER_DT_PIN = board.GP15    # Encoder B (DT)
-ENCODER_SW_PIN = board.GP26    # Encoder push button (SW)
+# Enkoder obrotowy (J1 RJ45 ↔ MTE v100 J2 1:1: pin 2=ENC_A, pin 4=ENC_B, pin 6=ENC_SW)
+ENCODER_CLK_PIN = board.GP26   # Encoder A (CLK, MTE J2.2 -> panel9 J1.2)
+ENCODER_DT_PIN = board.GP15    # Encoder B (DT, MTE J2.4 -> panel9 J1.4)
+ENCODER_SW_PIN = board.GP0     # Encoder push button (SW, MTE J2.6 -> panel9 J1.6)
 
 # Parametry scroll i debounce
 SCROLL_SPEED = 2              # Ilość kroków scrolla na tick enkodera
@@ -91,7 +91,7 @@ for pin, keycode in KEY_PINS:
 # =============================================================================
 
 # Uwaga: rotaryio.IncrementalEncoder na RP2040 wymaga sąsiednich pinów (|A-B|==1).
-# Dla panel9 (GP0, GP15) zgłasza ValueError — przechodzimy na dekoder digitalio.
+# Dla panel9 + MTE v100 (GP26, GP15) zgłasza ValueError — przechodzimy na dekoder digitalio.
 try:
     import rotaryio
 

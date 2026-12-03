@@ -104,9 +104,9 @@ async def get_default_config():
     ]
     
     default_encoder = EncoderConfig(
-        clk_gpio=0,       # ENC_A = GP0
-        dt_gpio=15,       # ENC_B = GP15
-        sw_gpio=26,       # ENC_SW = GP26
+        clk_gpio=26,      # ENC_A = GP26 (MTE J2.2 -> panel9 J1.2)
+        dt_gpio=15,       # ENC_B = GP15 (MTE J2.4 -> panel9 J1.4)
+        sw_gpio=0,        # ENC_SW = GP0 (MTE J2.6 -> panel9 J1.6)
         scroll_speed=2,
         middle_click=True,
         debounce_ms=5
@@ -304,9 +304,9 @@ HTML_RESPONSE = '''
                 <h3>Enkoder obrotowy (J1 RJ45) → Emulacja myszki</h3>
                 <table class="pin-table">
                     <tr><th>Pin enkodera</th><th>→ RP2040</th><th>Funkcja</th></tr>
-                    <tr><td>ENC_A / CLK (J1.6)</td><td>GP0</td><td>Sygnał A enkodera</td></tr>
-                    <tr><td>ENC_B / DT (J1.4)</td><td>GP15</td><td>Sygnał B enkodera</td></tr>
-                    <tr><td>ENC_SW / SW (J1.2)</td><td>GP26</td><td>Przycisk enkodera (middle-click)</td></tr>
+                    <tr><td>ENC_A / CLK (J1.2 ← MTE J2.2)</td><td>GP26</td><td>Sygnał A enkodera</td></tr>
+                    <tr><td>ENC_B / DT (J1.4 ← MTE J2.4)</td><td>GP15</td><td>Sygnał B enkodera</td></tr>
+                    <tr><td>ENC_SW / SW (J1.6 ← MTE J2.6)</td><td>GP0</td><td>Przycisk enkodera (middle-click)</td></tr>
                     <tr><td>+5V (J1.7, J1.8)</td><td>5V</td><td>Zasilanie modułu (RP2040 GPIO 3.3V!)</td></tr>
                     <tr><td>GND (J1.1, J1.3, J1.5)</td><td>GND</td><td>Masa</td></tr>
                 </table>

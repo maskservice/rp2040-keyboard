@@ -25,9 +25,9 @@ switch_9 = {gpio = 2, keycode = "Keycode.NINE", modifier = "Keycode.CONTROL+Keyc
 
 [encoder]
 enabled = true
-clk_gpio = 0
+clk_gpio = 26
 dt_gpio = 15
-sw_gpio = 26
+sw_gpio = 0
 pull = "up"
 debounce = 5
 scroll_speed = 2

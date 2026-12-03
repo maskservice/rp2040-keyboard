@@ -22,10 +22,10 @@ pin_4 = {gpio = 4, function = "digital", description = "SW7 input (Ctrl+Alt+7 �
 pin_3 = {gpio = 3, function = "digital", description = "SW8 input (Ctrl+Alt+8 — LP -10 / lp-pwm-minus10)", pull = "up"}
 pin_2 = {gpio = 2, function = "digital", description = "SW9 input (Ctrl+Alt+9 — AL STOP / al-stop)", pull = "up"}
 
-# Encoder pins (J1 RJ45: pin 6=ENC_A, pin 4=ENC_B, pin 2=ENC_SW)
-pin_0 = {gpio = 0, function = "encoder_clk", description = "Encoder CLK / ENC_A (J1.6)", pull = "up"}
-pin_15 = {gpio = 15, function = "encoder_dt", description = "Encoder DT / ENC_B (J1.4)", pull = "up"}
-pin_26 = {gpio = 26, function = "encoder_sw", description = "Encoder switch / ENC_SW (J1.2)", pull = "up"}
+# Encoder pins (J1 RJ45 ↔ MTE v100 J2 straight-through 1:1: pin 2=ENC_A, pin 4=ENC_B, pin 6=ENC_SW)
+pin_0 = {gpio = 0, function = "encoder_sw", description = "Encoder switch / ENC_SW (J1.6 <- MTE J2.6)", pull = "up"}
+pin_15 = {gpio = 15, function = "encoder_dt", description = "Encoder DT / ENC_B (J1.4 <- MTE J2.4)", pull = "up"}
+pin_26 = {gpio = 26, function = "encoder_clk", description = "Encoder CLK / ENC_A (J1.2 <- MTE J2.2)", pull = "up"}
 
 # Unused / free pins on panel9
 pin_9 = {gpio = 9, function = "free", description = "Unused GPIO"}
