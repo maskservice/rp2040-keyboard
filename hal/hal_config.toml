@@ -16,7 +16,7 @@ dt_gpio = 15
 sw_gpio = 0
 pull = "up"
 debounce = 5
-scroll_speed = 2
+scroll_speed = 1
 middle_click = true
 steps_per_revolution = 24
 

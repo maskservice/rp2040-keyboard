@@ -107,7 +107,7 @@ async def get_default_config():
         clk_gpio=26,      # ENC_A = GP26 (MTE J2.2 -> panel9 J1.2)
         dt_gpio=15,       # ENC_B = GP15 (MTE J2.4 -> panel9 J1.4)
         sw_gpio=0,        # ENC_SW = GP0 (MTE J2.6 -> panel9 J1.6)
-        scroll_speed=2,
+        scroll_speed=1,
         middle_click=True,
         debounce_ms=5
     )

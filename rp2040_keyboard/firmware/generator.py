@@ -60,7 +60,7 @@ class EncoderConfig:
     clk_gpio: int
     dt_gpio: int
     sw_gpio: int
-    scroll_speed: int = 2
+    scroll_speed: int = 1
     middle_click: bool = True
     debounce_ms: int = 3  # Debouncing time in milliseconds (inspirowane Arduino)
 

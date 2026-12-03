@@ -95,7 +95,7 @@ class HALConfigManager:
                 "sw_gpio": self.DEFAULT_ENCODER_SW,
                 "pull": "up",
                 "debounce": 3,
-                "scroll_speed": 2,
+                "scroll_speed": 1,
                 "middle_click": True,
                 "steps_per_revolution": 24
             },
@@ -144,7 +144,7 @@ class HALConfigManager:
                 clk_gpio=encoder_data.get("clk_gpio", self.DEFAULT_ENCODER_CLK),
                 dt_gpio=encoder_data.get("dt_gpio", self.DEFAULT_ENCODER_DT),
                 sw_gpio=encoder_data.get("sw_gpio", self.DEFAULT_ENCODER_SW),
-                scroll_speed=encoder_data.get("scroll_speed", 2),
+                scroll_speed=encoder_data.get("scroll_speed", 1),
                 middle_click=encoder_data.get("middle_click", True),
                 debounce_ms=encoder_data.get("debounce", 3)
             )
@@ -288,7 +288,7 @@ class HALConfigManager:
             clk_gpio=self.DEFAULT_ENCODER_CLK,
             dt_gpio=self.DEFAULT_ENCODER_DT,
             sw_gpio=self.DEFAULT_ENCODER_SW,
-            scroll_speed=2,
+            scroll_speed=1,
             middle_click=True,
             debounce_ms=5
         )
