@@ -97,7 +97,8 @@ class HALConfigManager:
                 "debounce": 3,
                 "scroll_speed": 1,
                 "middle_click": True,
-                "steps_per_revolution": 24
+                "steps_per_revolution": 24,
+                "edges_per_detent": 2
             },
             "hardware": {
                 "vcc": 3.3,
@@ -146,7 +147,8 @@ class HALConfigManager:
                 sw_gpio=encoder_data.get("sw_gpio", self.DEFAULT_ENCODER_SW),
                 scroll_speed=encoder_data.get("scroll_speed", 1),
                 middle_click=encoder_data.get("middle_click", True),
-                debounce_ms=encoder_data.get("debounce", 3)
+                debounce_ms=encoder_data.get("debounce", 3),
+                edges_per_detent=encoder_data.get("edges_per_detent", 2),
             )
         else:
             encoder_config = None
@@ -178,7 +180,8 @@ class HALConfigManager:
                 "debounce": config.encoder.debounce_ms,
                 "scroll_speed": config.encoder.scroll_speed,
                 "middle_click": config.encoder.middle_click,
-                "steps_per_revolution": hal_config.get("encoder", {}).get("steps_per_revolution", 24)
+                "steps_per_revolution": hal_config.get("encoder", {}).get("steps_per_revolution", 24),
+                "edges_per_detent": config.encoder.edges_per_detent
             }
         else:
             hal_config["encoder"]["enabled"] = False

@@ -27,6 +27,7 @@ class EncoderConfig:
     scroll_speed: int = 1
     middle_click: bool = True
     debounce_ms: int = 3
+    edges_per_detent: int = 2
 
 
 @dataclass
@@ -63,6 +64,7 @@ class HALEncoderConfig:
     scroll_speed: int = 1
     middle_click: bool = True
     steps_per_revolution: int = 24
+    edges_per_detent: int = 2
 
 
 __all__ = [

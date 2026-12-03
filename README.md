@@ -441,7 +441,7 @@ keyboard.release(Keycode.ALT, key['keycode'])
 
 Dostępne modyfikatory: `Keycode.CONTROL`, `Keycode.ALT`, `Keycode.SHIFT`, `Keycode.GUI` (Win/Cmd).
 
-Prędkość scrolla reguluje stała `SCROLL_SPEED` (domyślnie 2 — zwiększ dla szybszego scrolla).
+Prędkość scrolla reguluje stała `SCROLL_SPEED` (domyślnie `1` — zwiększ dla szybszego scrolla). Dla enkodera półokresowego `EC11E09` (`MTE v100`) na pinach `GP26`/`GP15` programowy dekoder używa `ENCODER_EDGES_PER_DETENT = 2` oraz filtra drgań `ENCODER_PIN_STABLE_SAMPLES = 2` (kompensacja braku `C1–C3` na `panel9`).
 
 ---
 
