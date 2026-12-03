@@ -53,7 +53,9 @@ ENCODER_SW_PIN = board.GP0     # Encoder push button (SW, MTE J2.6 -> panel9 J1.
 SCROLL_SPEED = 1              # 1 krok scrolla HID na jedną zapadkę enkodera
 RELEASE_DEBOUNCE_MS = 20      # Zwolnij przycisk dopiero po 20ms ciągłego braku GND
 ENCODER_DEBOUNCE_MS = 5       # Minimalny odstęp raportu enkodera (ms)
-ENCODER_IDLE_RESET_MS = 150   # Reset niepełnego kroku po powrocie do spoczynku (11)
+ENCODER_IDLE_RESET_MS = 150   # Reset niepełnego kroku po powrocie do spoczynku (00 lub 11)
+ENCODER_EDGES_PER_DETENT = 2  # EC11E09 (półokresowy): 2 przejścia kwadraturowe na 1 zapadkę
+ENCODER_PIN_STABLE_SAMPLES = 2  # Filtr drgań pinów GP26/GP15 (bez C1-C3): 2 zgodne próbki = 1ms
 
 # Tabela przejść Gray-code 4-stanowego dekodera kwadraturowego ((prev << 2) | curr)
 _QUAD_TABLE = (
@@ -95,7 +97,12 @@ for pin, keycode in KEY_PINS:
 try:
     import rotaryio
 
-    encoder = rotaryio.IncrementalEncoder(ENCODER_CLK_PIN, ENCODER_DT_PIN)
+    try:
+        encoder = rotaryio.IncrementalEncoder(
+            ENCODER_CLK_PIN, ENCODER_DT_PIN, divisor=ENCODER_EDGES_PER_DETENT
+        )
+    except TypeError:
+        encoder = rotaryio.IncrementalEncoder(ENCODER_CLK_PIN, ENCODER_DT_PIN)
     encoder_last_pos = encoder.position
 except (ImportError, ValueError, RuntimeError):
     encoder = None
@@ -108,6 +115,8 @@ except (ImportError, ValueError, RuntimeError):
     encoder_dt.pull = digitalio.Pull.UP
 
     encoder_state = (int(encoder_clk.value) << 1) | int(encoder_dt.value)
+    encoder_raw_state = encoder_state
+    encoder_raw_count = ENCODER_PIN_STABLE_SAMPLES
     encoder_accum = 0
     encoder_last_change_time = 0.0
 
@@ -169,21 +178,34 @@ while True:
                 encoder_last_pos = current_pos
                 encoder_last_time = now
     else:
-        curr_state = (int(encoder_clk.value) << 1) | int(encoder_dt.value)
-        if curr_state != encoder_state:
-            encoder_accum += _QUAD_TABLE[(encoder_state << 2) | curr_state]
-            encoder_state = curr_state
-            encoder_last_change_time = now
-        elif (
-            curr_state == 3
-            and encoder_accum
-            and (now - encoder_last_change_time) > ENCODER_IDLE_RESET_MS
-        ):
-            encoder_accum = 0
+        raw_state = (int(encoder_clk.value) << 1) | int(encoder_dt.value)
+        if raw_state == encoder_raw_state:
+            if encoder_raw_count < ENCODER_PIN_STABLE_SAMPLES:
+                encoder_raw_count += 1
+        else:
+            encoder_raw_state = raw_state
+            encoder_raw_count = 1
 
-        if abs(encoder_accum) >= 4 and (now - encoder_last_time) >= ENCODER_DEBOUNCE_MS:
-            steps = encoder_accum // 4 if encoder_accum > 0 else -((-encoder_accum) // 4)
-            encoder_accum -= steps * 4
+        if encoder_raw_count >= ENCODER_PIN_STABLE_SAMPLES:
+            curr_state = raw_state
+            if curr_state != encoder_state:
+                encoder_accum += _QUAD_TABLE[(encoder_state << 2) | curr_state]
+                encoder_state = curr_state
+                encoder_last_change_time = now
+            elif (
+                (curr_state in (0, 3) if ENCODER_EDGES_PER_DETENT <= 2 else curr_state == 3)
+                and encoder_accum
+                and (now - encoder_last_change_time) > ENCODER_IDLE_RESET_MS
+            ):
+                encoder_accum = 0
+
+        if abs(encoder_accum) >= ENCODER_EDGES_PER_DETENT and (now - encoder_last_time) >= ENCODER_DEBOUNCE_MS:
+            steps = (
+                encoder_accum // ENCODER_EDGES_PER_DETENT
+                if encoder_accum > 0
+                else -((-encoder_accum) // ENCODER_EDGES_PER_DETENT)
+            )
+            encoder_accum -= steps * ENCODER_EDGES_PER_DETENT
             wheel_delta = max(-127, min(127, steps * SCROLL_SPEED))
             if wheel_delta:
                 mouse.move(wheel=wheel_delta)

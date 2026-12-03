@@ -33,3 +33,4 @@ debounce = 5
 scroll_speed = 1
 middle_click = true
 steps_per_revolution = 24
+edges_per_detent = 2

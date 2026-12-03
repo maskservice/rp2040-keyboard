@@ -181,41 +181,48 @@ def _run_circuitpython_firmware(source: str, drive_step):
 
 
 def _drive_encoder_and_switch_scenario(step: int, clock: dict, pins: dict[int, object]) -> None:
-    """Simulate CW cycle, CCW cycle, contact bounce, SW6 press, and ENC_SW middle-click."""
-    # Gray code (CLK=GP26, DT=GP15): rest is (True, True) == 3
-    # CW full cycle: 3 -> 1 -> 0 -> 2 -> 3
-    # CCW full cycle: 3 -> 2 -> 0 -> 1 -> 3
-    # Bounce: 3 -> 1 -> 3 -> 1 -> 3
+    """Simulate EC11E09 half-cycle CW/CCW detents, 1-sample glitch rejection, SW6 press, and ENC_SW."""
+    # Gray code (CLK=GP26, DT=GP15), EC11E09 rests at 3 (11) and 0 (00): 2 edges/detent.
+    # Each valid transition is held >= 2 samples to pass ENCODER_PIN_STABLE_SAMPLES = 2.
+    # CW detent 1: 3 -> 1 -> 0 (+1 tick); CW detent 2: 0 -> 2 -> 3 (+1 tick)
+    # CCW detent 1: 3 -> 2 -> 0 (-1 tick); CCW detent 2: 0 -> 1 -> 3 (-1 tick)
+    # Glitch: single-sample 3 -> 1 -> 3 (rejected -> 0)
     seq = {
         1: (True, True),
-        5: (False, True),   # CW 3->1
-        6: (False, False),  # CW 1->0
-        7: (True, False),   # CW 0->2
-        8: (True, True),    # CW 2->3 (+1 tick)
-        15: (True, False),  # CCW 3->2
-        16: (False, False), # CCW 2->0
-        17: (False, True),  # CCW 0->1
-        18: (True, True),   # CCW 1->3 (-1 tick)
-        25: (False, True),  # Bounce 3->1
-        26: (True, True),   # Bounce 1->3
-        27: (False, True),  # Bounce 3->1
-        28: (True, True),   # Bounce 1->3 (net 0)
+        5: (False, True),   # CW edge 1 (sample 1)
+        6: (False, True),   # CW edge 1 (sample 2 -> accepted)
+        8: (False, False),  # CW edge 2 (sample 1)
+        9: (False, False),  # CW edge 2 (sample 2 -> accepted, +1)
+        12: (True, False),  # CW edge 3
+        13: (True, False),  # CW edge 3 accepted
+        15: (True, True),   # CW edge 4
+        16: (True, True),   # CW edge 4 accepted (+1)
+        20: (True, False),  # CCW edge 1
+        21: (True, False),  # CCW edge 1 accepted
+        23: (False, False), # CCW edge 2
+        24: (False, False), # CCW edge 2 accepted (-1)
+        27: (False, True),  # CCW edge 3
+        28: (False, True),  # CCW edge 3 accepted
+        30: (True, True),   # CCW edge 4
+        31: (True, True),   # CCW edge 4 accepted (-1)
+        34: (False, True),  # Single-sample contact glitch 3->1
+        35: (True, True),   # Immediately back to 3 (must be ignored)
     }
     if step in seq:
         clk_val, dt_val = seq[step]
         pins[26].value = clk_val
         pins[15].value = dt_val
-        clock["t"] += 0.01  # exceed ENCODER_DEBOUNCE_MS between full cycles
+        clock["t"] += 0.01  # exceed ENCODER_DEBOUNCE_MS between full detents
 
-    if step == 30:
+    if step == 38:
         pins[0].value = False   # ENC_SW press
-    elif step == 32:
+    elif step == 40:
         pins[0].value = True    # ENC_SW release
-    elif step == 35:
+    elif step == 43:
         pins[1].value = False   # SW6 (GP1 -> Ctrl+Alt+1 / head-deflate) press
-    elif step == 37:
+    elif step == 45:
         pins[1].value = True    # SW6 release
-    elif step >= 80:
+    elif step >= 90:
         raise _StopFirmwareLoop()
 
 
@@ -258,6 +265,8 @@ def test_panel9_pinout_consistency_across_firmware_and_hal():
     assert "ENCODER_DT_PIN = board.GP15" in code_source
     assert "ENCODER_SW_PIN = board.GP0" in code_source
     assert "SCROLL_SPEED = 1" in code_source
+    assert "ENCODER_EDGES_PER_DETENT = 2" in code_source
+    assert "ENCODER_PIN_STABLE_SAMPLES = 2" in code_source
     assert "Mouse.MIDDLE_BUTTON" in code_source
 
     hal_cfg = toml.loads((REPO_ROOT / "hal" / "hal_config.toml").read_text(encoding="utf-8"))
@@ -271,23 +280,24 @@ def test_panel9_pinout_consistency_across_firmware_and_hal():
         assert cfg["encoder"]["dt_gpio"] == 15
         assert cfg["encoder"]["sw_gpio"] == 0
         assert cfg["encoder"]["scroll_speed"] == 1
+        assert cfg["encoder"]["edges_per_detent"] == 2
         assert cfg["encoder"]["middle_click"] is True
 
 
 def test_static_firmware_handles_nonsequential_gp0_gp15_and_middle_click():
-    """Static code.py must survive rotaryio ValueError on GP26/GP15 and decode CW/CCW."""
+    """Static code.py must survive rotaryio ValueError on GP26/GP15 and decode EC11E09 detents."""
     code_path = REPO_ROOT / "rp2040_keyboard" / "firmware" / "code.py"
     code_source = code_path.read_text(encoding="utf-8")
     result = _run_circuitpython_firmware(code_source, _drive_encoder_and_switch_scenario)
 
-    assert result["mouse_moves"] == [1, -1]
+    assert result["mouse_moves"] == [1, 1, -1, -1]
     assert result["mouse_presses"] == [4]
     assert result["mouse_releases"] == [4]
     assert (0xE0, 0xE2, 0x1E) in result["key_presses"]  # SW6 -> Ctrl+Alt+1 (head-deflate)
 
 
 def test_generated_firmware_handles_nonsequential_gp0_gp15_and_20ms_debounce():
-    """Generated code.py must survive rotaryio ValueError on GP26/GP15 and decode CW/CCW."""
+    """Generated code.py must survive rotaryio ValueError on GP26/GP15 and decode EC11E09 detents."""
     from rp2040_keyboard.firmware import EncoderConfig, KeyConfig, PadConfig, generate_code_py
 
     keys = [
@@ -301,13 +311,14 @@ def test_generated_firmware_handles_nonsequential_gp0_gp15_and_20ms_debounce():
         scroll_speed=1,
         middle_click=True,
         debounce_ms=5,
+        edges_per_detent=2,
     )
     code = generate_code_py(PadConfig(keys=keys, encoder=encoder))
     ast.parse(code)
 
     assert code.count("RELEASE_DEBOUNCE_MS = 20") == 1
     result = _run_circuitpython_firmware(code, _drive_encoder_and_switch_scenario)
-    assert result["mouse_moves"] == [1, -1]
+    assert result["mouse_moves"] == [1, 1, -1, -1]
     assert result["mouse_presses"] == [4]
     assert result["mouse_releases"] == [4]
     assert (0xE0, 0xE2, 0x1E) in result["key_presses"]
