@@ -3,5 +3,20 @@
   "standard": {
     "id": "profile:baseline",
     "version": "0.20.37"
+  },
+  "ticket": {
+    "activeStatuses": [
+      "IN_PROGRESS"
+    ],
+    "closedStatuses": [
+      "DONE",
+      "CANCELLED"
+    ],
+    "root": "project",
+    "intentFile": "intent.json",
+    "requiredFiles": [
+      "README.md",
+      "intent.json"
+    ]
   }
 }

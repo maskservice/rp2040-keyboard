@@ -1,0 +1,25 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-011",
+  "summary": "EC11E09 half-cycle encoder decoding and GP26/GP15 pin debounce",
+  "workstream": "application",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "hardware"
+  },
+  "allowedPaths": [
+    "project/ticket-011/**",
+    "README.md",
+    "rp2040_keyboard/firmware/code.py",
+    "rp2040_keyboard/firmware/generator.py",
+    "tests/test_all.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
