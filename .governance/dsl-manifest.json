@@ -1,0 +1,20 @@
+{
+  "schema": "wellmanifest.dsl/manifest/v1",
+  "id": "maskservice.rp2040-keyboard.governance",
+  "name": "MaskService RP2040 Keyboard Governance and Contract Manifest",
+  "version": "0.0.17",
+  "status": "active",
+  "domain": "maskservice.rp2040-keyboard.governance",
+  "purpose": "Declares the adopted Wellmanifest governance contract boundary for maskservice/rp2040-keyboard.",
+  "owners": [
+    {
+      "kind": "repository",
+      "id": "maskservice/rp2040-keyboard",
+      "responsibilities": [
+        "semantics",
+        "validation",
+        "compatibility"
+      ]
+    }
+  ]
+}

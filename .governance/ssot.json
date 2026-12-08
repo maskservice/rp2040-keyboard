@@ -1,0 +1,31 @@
+{
+  "schema": "wellmanifest.standards-lock/v1",
+  "version": "1.0.0",
+  "repository": "maskservice/rp2040-keyboard",
+  "entries": [
+    {
+      "id": "wellmanifest/docs",
+      "repository": "https://github.com/wellmanifest/docs",
+      "version": "0.5.0",
+      "revision": "aa92136b4e94f48355c39fb206286aba024c6aa4",
+      "contracts": [
+        {
+          "path": ".governance/docs.json",
+          "digest": "sha256:d7df5f4a397a98a469a4c9297c5753b4589af0beccadc6b04562e9166462d67a"
+        },
+        {
+          "path": ".governance/wellmanifest/docs/docs/standard/check.py",
+          "digest": "sha256:69217f1fa83bff0d2796ec22d662986dc178e2c8a6fa72fa169669f827a4a4f5"
+        },
+        {
+          "path": ".governance/wellmanifest/docs/docs/standard/policy.json",
+          "digest": "sha256:af5fde2d52e1c292e569cd47a4068f0e42181a8f8fb9fc21737a569bee9a206f"
+        }
+      ]
+    }
+  ],
+  "updatePolicy": {
+    "mode": "explicit-ticket",
+    "merge": "trusted-validator"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "wellmanifest.authority-lifecycle/profile/v1",
+  "version": "1.0.0",
+  "repository": "maskservice/rp2040-keyboard",
+  "principal": {
+    "uri": "authority://principal/maskservice-rp2040-keyboard",
+    "kind": "repository-policy",
+    "description": "Independent validator publication and fenced change-lease authority boundary for maskservice/rp2040-keyboard."
+  },
+  "fencingToken": 1,
+  "leaseStorage": ".subactor/leases/*.json",
+  "mergeAuthority": {
+    "actor": "app/ifuri-validator-agent",
+    "selfApprovalAllowed": false
+  }
+}

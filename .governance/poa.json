@@ -1,0 +1,29 @@
+{
+  "schema": "wellmanifest.poa/v1",
+  "process_id": "maskservice.rp2040-keyboard.verification",
+  "version": "1.0.0",
+  "description": "Deterministic verification and protected publication plan of action for maskservice/rp2040-keyboard.",
+  "steps": [
+    {
+      "id": "standards-conformance",
+      "action": "run_wellman_check",
+      "command": "wellman check --root . --json",
+      "depends_on": []
+    },
+    {
+      "id": "unit-verification",
+      "action": "run_pytest",
+      "command": "pytest -q",
+      "depends_on": [
+        "standards-conformance"
+      ]
+    },
+    {
+      "id": "protected-publication",
+      "action": "request_independent_validation",
+      "depends_on": [
+        "unit-verification"
+      ]
+    }
+  ]
+}
