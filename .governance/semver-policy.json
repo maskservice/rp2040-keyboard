@@ -1,0 +1,60 @@
+{
+  "$schema": "https://wellmanifest.com/schemas/semver/bump-policy/v1",
+  "schema": "wellmanifest.semver/bump-policy/v1",
+  "version": "0.2.0",
+  "authority": "none",
+  "effect_model": "read-only-conformance",
+  "enforcement": "enforce",
+  "primary_version_file": "VERSION",
+  "default_bump": "patch",
+  "require_changelog": false,
+  "synchronized_files": [
+    {
+      "path": "pyproject.toml",
+      "format": "toml-project"
+    },
+    {
+      "path": "rp2040_keyboard/__init__.py",
+      "format": "python-dunder"
+    }
+  ],
+  "material_paths": [
+    "rp2040_keyboard/**",
+    "hal/**",
+    "rp2040-one/**",
+    "rp2040-zero/**",
+    "Rotation_Sensor.ino",
+    "boot-monitor.py",
+    "deploy.py",
+    "keyscan.py",
+    "keyscan.html",
+    "auto-deploy.sh",
+    "tools/**",
+    "docker/**",
+    "pyproject.toml",
+    "requirements.txt",
+    "Makefile"
+  ],
+  "non_material_paths": [
+    "project/**",
+    "TODO.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/**",
+    ".governance/**",
+    ".subactor/**",
+    ".githooks/**",
+    ".github/**",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".cursor/**",
+    ".aider.conf.yml",
+    ".wellmanifest/**",
+    "standards/**",
+    "tests/**",
+    "test/**",
+    "errors/**",
+    "*.md"
+  ]
+}

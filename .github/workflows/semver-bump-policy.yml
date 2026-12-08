@@ -1,0 +1,12 @@
+name: SemVer Bump Policy
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  semver-bump-policy:
+    uses: maskservice/.github/.github/workflows/semver-bump-policy.yml@2489395a8ce82909f5fd1951d1348a05b6282415
