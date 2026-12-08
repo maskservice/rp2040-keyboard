@@ -50,6 +50,10 @@
       "minimumLevel": "S5"
     },
     {
+      "id": "wellmanifest/semver",
+      "minimumLevel": "S1"
+    },
+    {
       "id": "wellmanifest/ssot",
       "minimumLevel": "S0"
     },
