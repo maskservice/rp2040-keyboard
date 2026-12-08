@@ -2,7 +2,7 @@
 
 - **ID**: ticket-011
 - **Owner**: antigravity
-- **Status**: IN_PROGRESS
+- **Status**: DONE
 - **Created**: 2026-12-03
 
 ## Goal and scope
