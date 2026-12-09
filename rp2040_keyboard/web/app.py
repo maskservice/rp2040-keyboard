@@ -10,15 +10,23 @@ Docker:   make docker-run
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import APIRouter, FastAPI
 from fastapi.responses import HTMLResponse
 
 # Import from firmware module
 from ..firmware import (
-    PadConfig, KeyConfig, EncoderConfig,
-    generate_code_py, validate_config, BOOT_PY,
-    KEYCODES, MODIFIERS, AVAILABLE_GPIOS
+    BOOT_PY,
+    KEYCODES,
+    MODIFIERS,
+    AVAILABLE_GPIOS,
+    EncoderConfig,
+    KeyConfig,
+    PadConfig,
+    generate_code_py,
 )
+from ..firmware.validator import CONFIG_INVALID, validate_submission
 
 # Import HAL manager
 from ..hal_manager import HALConfigManager
@@ -26,6 +34,8 @@ from ..hal_manager import HALConfigManager
 # ============================================================================
 # APLIKACJA FASTAPI
 # ============================================================================
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -50,29 +60,25 @@ async def get_keycodes():
 @router.post("/api/validate")
 async def validate_config_endpoint(config: dict):
     """Waliduje konfigurację."""
-    try:
-        pad_config = PadConfig.from_dict(config)
-        is_valid, errors = validate_config(pad_config)
-        return {"valid": is_valid, "errors": errors}
-    except Exception as e:
-        return {"valid": False, "errors": [str(e)]}
+    result = validate_submission(config)
+    if not result["valid"]:
+        logger.warning(CONFIG_INVALID, extra={"error_code": CONFIG_INVALID})
+    return result
+
 
 @router.post("/api/generate")
 async def generate_code_endpoint(config: dict):
     """Generuje kod CircuitPython."""
+    result = validate_submission(config)
+    if not result["valid"]:
+        return {**result, "code": None}
     try:
-        pad_config = PadConfig.from_dict(config)
-        is_valid, errors = validate_config(pad_config)
-        
-        if not is_valid:
-            return {"valid": False, "errors": errors, "code": None}
-            
-        code_py = generate_code_py(pad_config)
+        code_py = generate_code_py(PadConfig.from_dict(config))
         return {
-            "valid": True, 
-            "errors": [], 
+            "valid": True,
+            "errors": [],
             "code": code_py,
-            "boot": BOOT_PY.strip()
+            "boot": BOOT_PY.strip(),
         }
     except Exception as e:
         return {"valid": False, "errors": [str(e)], "code": None}

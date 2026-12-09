@@ -83,26 +83,21 @@ class PadConfig:
         return cls(keys=keys, encoder=encoder)
 
 
-def normalize_modifiers(modifier: str | list[str] | tuple[str, ...] | None) -> list[str]:
-    if not modifier:
+def modifier_tokens(modifier: str | list[str] | tuple[str, ...] | None) -> list[str]:
+    """Read modifier names without dropping unknown values before validation."""
+    if modifier is None:
         return []
+    if isinstance(modifier, str):
+        parts = [part.strip() for part in modifier.split("+") if part.strip()]
+        return [part if part.startswith("Keycode.") else f"Keycode.{part}" for part in parts]
+    if isinstance(modifier, (list, tuple)) and all(isinstance(part, str) for part in modifier):
+        return list(modifier)
+    raise ValueError("Modifier musi być tekstem lub listą nazw klawiszy")
 
-    if isinstance(modifier, (list, tuple)):
-        raw_modifiers = list(modifier)
-    else:
-        # Usuń "Keycode." jeśli istnieje, podziel po "+", a następnie dodaj z powrotem
-        cleaned = modifier.replace("Keycode.", "")
-        raw_modifiers = [f"Keycode.{part.strip()}" for part in cleaned.split("+") if part.strip()]
 
-    # Filtruj tylko prawidłowe modyfikatory
-    valid_modifiers = []
-    for part in raw_modifiers:
-        if part in VALID_MODIFIER_VALUES:
-            valid_modifiers.append(part)
-        else:
-            print(f"⚠️ Nieznany modyfikator: {part}")
-    
-    return valid_modifiers
+def normalize_modifiers(modifier: str | list[str] | tuple[str, ...] | None) -> list[str]:
+    """Return only recognized modifiers when serializing generated firmware."""
+    return [token for token in modifier_tokens(modifier) if token in VALID_MODIFIER_VALUES]
 
 def generate_code_py(config: PadConfig) -> str:
     """Generuje plik code.py na podstawie konfiguracji."""

@@ -5,7 +5,7 @@ Configuration validator for RP2040-One HID Keypad
 Validates GPIO conflicts and parameter ranges.
 """
 
-from .generator import AVAILABLE_GPIOS, KEYCODES, VALID_MODIFIER_VALUES, PadConfig, normalize_modifiers
+from .generator import AVAILABLE_GPIOS, KEYCODES, VALID_MODIFIER_VALUES, PadConfig, modifier_tokens
 
 def validate_config(config: PadConfig) -> tuple[bool, list[str]]:
     """Waliduje konfigurację pod kątem konfliktów GPIO i poprawności parametrów."""
@@ -24,9 +24,14 @@ def validate_config(config: PadConfig) -> tuple[bool, list[str]]:
         if key.keycode not in KEYCODES.values():
             errors.append(f"Nieznany keycode: {key.keycode}")
             
-        invalid_modifiers = [modifier for modifier in normalize_modifiers(key.modifier) if modifier not in VALID_MODIFIER_VALUES]
-        if invalid_modifiers:
-            errors.append(f"Nieznany modifier: {', '.join(invalid_modifiers)}")
+        try:
+            tokens = modifier_tokens(key.modifier)
+        except ValueError as error:
+            errors.append(str(error))
+        else:
+            invalid_modifiers = [token for token in tokens if token not in VALID_MODIFIER_VALUES]
+            if invalid_modifiers:
+                errors.append(f"Nieznany modifier: {', '.join(invalid_modifiers)}")
     
     # Sprawdź enkoder
     if config.encoder:
@@ -50,4 +55,16 @@ def validate_config(config: PadConfig) -> tuple[bool, list[str]]:
     
     return len(errors) == 0, errors
 
-__all__ = ["validate_config"]
+CONFIG_INVALID = "RP2040-CONFIG-INVALID"
+
+
+def validate_submission(config: dict) -> dict:
+    """Convert a configurator request into the validation result shared by both transports."""
+    try:
+        valid, errors = validate_config(PadConfig.from_dict(config))
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        valid, errors = False, [str(error)]
+    return {"valid": valid, "errors": errors}
+
+
+__all__ = ["CONFIG_INVALID", "validate_config", "validate_submission"]
