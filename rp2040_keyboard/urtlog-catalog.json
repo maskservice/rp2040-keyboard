@@ -1,0 +1,13 @@
+{
+  "operations": [
+    {
+      "uri": "proc://maskservice/rp2040-keyboard/validate-config",
+      "effects": [
+        "read"
+      ],
+      "entry": "urtlog_adapter.py",
+      "language": "python",
+      "version": "1"
+    }
+  ]
+}
