@@ -388,10 +388,18 @@ def test_deployer_defaults_no_backup_and_mounts_unmounted_boot_device(monkeypatc
 
 
 def test_web_create_app_contract():
-    """Verify web package re-exports app and create_app cleanly."""
+    from fastapi.testclient import TestClient
     from rp2040_keyboard.web import app, create_app
 
-    assert create_app() is app
+    first = create_app()
+    second = create_app()
+    assert first is not second and first is not app and second is not app
+    first.state.isolation_marker = True
+    assert not hasattr(second.state, "isolation_marker")
+    assert not hasattr(app.state, "isolation_marker")
+    assert first.openapi()["paths"] == second.openapi()["paths"] == app.openapi()["paths"]
+    with TestClient(first) as client:
+        assert client.get("/api/keycodes").status_code == 200
 
 
 def test_generated_firmware_encoder_single_hid_report_and_20ms_debounce():
