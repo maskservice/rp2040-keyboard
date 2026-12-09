@@ -10,7 +10,7 @@ Docker:   make docker-run
 
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.responses import HTMLResponse
 
 # Import from firmware module
@@ -27,22 +27,18 @@ from ..hal_manager import HALConfigManager
 # APLIKACJA FASTAPI
 # ============================================================================
 
-app = FastAPI(
-    title="RP2040-One Keypad Configurator",
-    description="Visual pin editor and code generator for RP2040-One HID keypad",
-    version="0.0.6"
-)
+router = APIRouter()
 
 # ============================================================================
 # ENDPOINTY API
 # ============================================================================
 
-@app.get("/", response_class=HTMLResponse)
+@router.get("/", response_class=HTMLResponse)
 async def root():
     """Główna strona z edytorem wizualnym."""
     return HTML_RESPONSE
 
-@app.get("/api/keycodes")
+@router.get("/api/keycodes")
 async def get_keycodes():
     """Zwraca dostępne kody klawiszy."""
     return {
@@ -51,7 +47,7 @@ async def get_keycodes():
         "available_gpios": AVAILABLE_GPIOS
     }
 
-@app.post("/api/validate")
+@router.post("/api/validate")
 async def validate_config_endpoint(config: dict):
     """Waliduje konfigurację."""
     try:
@@ -61,7 +57,7 @@ async def validate_config_endpoint(config: dict):
     except Exception as e:
         return {"valid": False, "errors": [str(e)]}
 
-@app.post("/api/generate")
+@router.post("/api/generate")
 async def generate_code_endpoint(config: dict):
     """Generuje kod CircuitPython."""
     try:
@@ -81,7 +77,7 @@ async def generate_code_endpoint(config: dict):
     except Exception as e:
         return {"valid": False, "errors": [str(e)], "code": None}
 
-@app.get("/api/default")
+@router.get("/api/default")
 async def get_default_config():
     """Zwraca domyślną konfigurację z HAL lub standardową."""
     hal_manager = HALConfigManager()
@@ -115,7 +111,7 @@ async def get_default_config():
     config = PadConfig(keys=default_keys, encoder=default_encoder)
     return config.to_dict()
 
-@app.get("/api/hal/sync")
+@router.get("/api/hal/sync")
 async def sync_hal_config(direction: str = "from-hal"):
     """Synchronizuj konfigurację HAL."""
     hal_manager = HALConfigManager()
@@ -140,7 +136,7 @@ async def sync_hal_config(direction: str = "from-hal"):
     except Exception as e:
         return {"success": False, "message": str(e)}
 
-@app.get("/api/hal/validate")
+@router.get("/api/hal/validate")
 async def validate_hal_config():
     """Waliduj konfigurację HAL."""
     hal_manager = HALConfigManager()
@@ -154,9 +150,19 @@ async def validate_hal_config():
     except Exception as e:
         return {"valid": False, "errors": [str(e)]}
 
-def create_app():
-    """Create and configure FastAPI application."""
+def create_app() -> FastAPI:
+    """Create a configurator with its own application state and routes."""
+    app = FastAPI(
+        title="RP2040-One Keypad Configurator",
+        description="Visual pin editor and code generator for RP2040-One HID keypad",
+        version="0.0.6"
+    )
+    app.include_router(router)
     return app
+
+
+app = create_app()
+
 
 def main():
     """Main entry point for the web application."""
