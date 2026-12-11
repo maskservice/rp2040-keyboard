@@ -21,6 +21,15 @@ from datetime import datetime
 sys.path.insert(0, str(Path(__file__).parent))
 
 from rp2040_keyboard.hal_manager import HALConfigManager
+from rp2040_keyboard.firmware.manifest import (
+    FIRMWARE_FILE,
+    build_manifest,
+    expected_manifest,
+    project_source_commit,
+    project_version,
+    verify_manifest,
+    write_manifest,
+)
 
 class RP2040Deployer:
     def __init__(self):
@@ -981,6 +990,9 @@ class RP2040Deployer:
             self._sync_path(device_path / "boot.py")
             self._sync_path(device_path / "code.py")
             print(f"✓ Zsynchronizowano zapis na urządzenie")
+            self._write_deployment_manifest(
+                device_path, config, generated_code, generated_boot
+            )
             
         except Exception as e:
             print(f"⚠️ Błąd generowania firmware: {e}")
@@ -1007,10 +1019,64 @@ class RP2040Deployer:
 
             self._sync_path(device_path / "boot.py")
             self._sync_path(device_path / "code.py")
+
+            try:
+                from rp2040_keyboard.firmware import BOOT_PY
+
+                config = self.hal_manager.get_current_config()
+                code_text = code_src.read_text(encoding="utf-8") if code_src.exists() else ""
+                if code_text:
+                    self._write_deployment_manifest(
+                        device_path, config, code_text, BOOT_PY.strip()
+                    )
+            except Exception as manifest_exc:
+                print(f"⚠️ Nie zapisano firmware.json: {manifest_exc}")
         
         print(f"🎉 Deployment zakończony!")
         return True
-    
+
+    def _write_deployment_manifest(self, device_path, config, code_text, boot_text):
+        """Write firmware.json for the exact artifacts written to CIRCUITPY."""
+        manifest = build_manifest(
+            config=config,
+            code_text=code_text,
+            boot_text=boot_text,
+            version=project_version(self.project_root),
+            source_commit=project_source_commit(self.project_root),
+        )
+        write_manifest(device_path, manifest)
+        self._sync_path(Path(device_path) / FIRMWARE_FILE)
+        commit = str(manifest.get("source_commit") or "unknown")[:12]
+        print(f"✓ Zapisano firmware.json ({manifest['version']}, {commit})")
+        return manifest
+
+    def verify_deployment(self):
+        """Compare the deployed firmware.json with the current HAL without flashing."""
+        print("🔎 Weryfikacja firmware.json...")
+        devices = self.detect_circuitpy_devices()
+        if not devices:
+            print("❌ Brak zamontowanego CIRCUITPY")
+            return False
+        device_path = Path(devices[0]["path"])
+        try:
+            config = self.hal_manager.get_current_config()
+            expected = expected_manifest(self.project_root, config)
+        except Exception as exc:
+            print(f"❌ Nie można zbudować oczekiwanego manifestu: {exc}")
+            return False
+        drift, actual = verify_manifest(device_path, expected)
+        if actual is None:
+            print(f"❌ {drift[0]}")
+            return False
+        if drift:
+            print("❌ Dryf firmware:")
+            for item in drift:
+                print(f"  - {item}")
+            return False
+        commit = str(actual.get("source_commit") or "unknown")[:12]
+        print(f"✅ firmware.json OK: {actual.get('version')} ({commit})")
+        return True
+
     def backup_device_files(self, device_path):
         """Stwórz backup istniejących plików."""
         print("💾 Tworzenie backupu...")
@@ -1205,6 +1271,10 @@ def main():
         
         elif command == "monitor":
             deployer.monitor_devices()
+
+        elif command == "verify":
+            if not deployer.verify_deployment():
+                sys.exit(1)
         
         elif command == "board":
             board_info = deployer.get_board_info(force_board)
@@ -1228,6 +1298,7 @@ def main():
             print("  detect  - Wykryj urządzenia")
             print("  board   - Wykryj typ płytki")
             print("  deploy  - Automatyczny deployment [--trace] [--board=one|zero]")
+            print("  verify  - Porównaj firmware.json z aktualnym HAL (bez flashowania)")
             print("  monitor - Monitoruj urządzenia")
             print("  setup   - Pobierz biblioteki")
     else:
