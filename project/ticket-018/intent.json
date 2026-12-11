@@ -1,0 +1,28 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-018",
+  "summary": "Write and verify firmware.json manifest during RP2040 deployment",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-018/**",
+    "VERSION",
+    "pyproject.toml",
+    "rp2040_keyboard/__init__.py",
+    "rp2040_keyboard/firmware/__init__.py",
+    "rp2040_keyboard/firmware/manifest.py",
+    "deploy.py",
+    "tests/test_firmware_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
