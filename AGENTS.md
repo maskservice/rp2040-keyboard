@@ -1,24 +1,20 @@
-# Agent instructions
+# AGENTS.md
 
-## Worktree placement and local working data
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-Use `wellmanifest/worktrees` v5 for any new linked delivery checkout:
-`<primaryCheckout>/.worktrees/ticket-NNN--slug`, with branch `ticket/NNN-slug`
-and an exact runtime lease in
-`<primaryCheckout>/.subactor/leases/ticket-NNN--slug.json`.
-Resolve the primary checkout through Git. Validate the layout and reject
-symlinked path components before allocation. Git must support both
-`worktree add --relative-paths` and `worktree repair --relative-paths`
-(minimum 2.51.0); both administration pointers must be relative.
+- Repository: `maskservice/rp2040-keyboard`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-Preserve any explicit main-only workflow in this repository: no worktree is
-required when working directly on main. Keep working data in ignored,
-repository-local `.subactor/{sessions,recovery,receipts,cache,snapshots}/`.
-Never use `/tmp` or a workspace-wide `.worktrees` for delivery work.
-Keep `.subactor/manifest.json` tracked if present.
+<!-- end wellmanifest:source-links:v1 -->
 
-Legacy registrations are read-only recovery inventory. Before an exact
-migration, audit dirty/ignored data, processes and IDEs, leases, pull requests
-and HEAD reachability. Never automatically move, repair, delete or prune them.
-See the shared policy and pinned read-only checker:
-https://github.com/maskservice/.github/tree/main/worktrees
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
+
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
