@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-019",
+  "summary": "Decompose keyscan.py multi-key and loop complexity into focused helpers",
+  "workstream": "application",
+  "classification": {
+    "kind": "REFACTOR",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-019/**",
+    "VERSION",
+    "pyproject.toml",
+    "rp2040_keyboard/__init__.py",
+    "keyscan.py",
+    "tests/test_keyscan.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
