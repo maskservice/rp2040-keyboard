@@ -1,0 +1,3 @@
+# wellmanifest.registry/toon@1 projection=RP2040_OPS_V1 schema=wellmanifest.poa/registry/v1
+entries[1]{id,uri,source_kind,effects}:
+  poa:proc://maskservice/rp2040-keyboard/validate-config,proc://maskservice/rp2040-keyboard/validate-config,poa-process,read

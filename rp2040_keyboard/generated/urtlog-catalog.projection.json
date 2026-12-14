@@ -1,0 +1,35 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "approval": "none",
+      "content_sha256": "sha256:2c1542cfe9d67aab5ad5fd6c2065a1ac5fbe78afdd409250bba1d009236c4456",
+      "desc": "",
+      "effects": [
+        "read"
+      ],
+      "id": "poa:proc://maskservice/rp2040-keyboard/validate-config",
+      "kind": "query",
+      "permission": "",
+      "sensitivity": "internal",
+      "source_id": "RP2040_OPS",
+      "source_kind": "poa-process",
+      "source_path": "rp2040_keyboard/urtlog-catalog.json",
+      "system": "unknown",
+      "tags": [
+        "source:rp2040-keyboard"
+      ],
+      "triggers": [],
+      "uri": "proc://maskservice/rp2040-keyboard/validate-config"
+    }
+  ],
+  "entry_count": 1,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "RP2040_OPS_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "rp2040_keyboard/urtlog-catalog.registry.policy",
+  "spec_sha256": "sha256:6cc6873d33c3d396cb598a7fdfef1d708d68704930d5a4c0bd87f8d93ed08afe",
+  "target_schema": "wellmanifest.poa/registry/v1",
+  "ttl": null
+}
