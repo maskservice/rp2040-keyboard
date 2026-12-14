@@ -1,0 +1,36 @@
+DOCUMENT RP2040_KEYBOARD_URTLOG_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 compilation for maskservice/rp2040-keyboard urtlog-catalog operations"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE RP2040_OPS
+  KIND = "poa-process"
+  ADAPTER = "poa-descriptor@v1"
+  ROOTS = ["rp2040_keyboard/urtlog-catalog.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION RP2040_OPS_V1
+  SCHEMA = "wellmanifest.poa/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "rp2040_keyboard/generated/urtlog-catalog.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["uri"]
+END
+
+RULE RP2040-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE TARGET = RP2040_OPS_V1
+DO RECORD REASON = "SECRET_OR_SYMLINK_FORBIDDEN"
+
+RULE RP2040-INC-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.URI STARTS_WITH "proc://"
+DO INCLUDE TARGET = RP2040_OPS_V1 TAG = "source:rp2040-keyboard"
+
+ASSERT UNIQUE(RP2040_OPS_V1, "uri")
+ASSERT COUNT(RP2040_OPS_V1) >= 1
+ASSERT ALL_HAVE(RP2040_OPS_V1, ["source_id", "content_sha256", "uri"])

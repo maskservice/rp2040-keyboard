@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:53af720675d68d7f44e73745e1800309d0b014eb24fefa5a4b23aef1cc4524c4",
+  "entryCount": 1,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:9b6bea9c8f2650549ab95e69f3d4d6e37369e9be5df31d035b35b167bc0384be",
+      "format": "toon@1",
+      "path": "rp2040_keyboard/generated/urtlog-catalog.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "RP2040_OPS_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:20428796be5712dd087393e00eb101f14246c5b15ab8cc4795fdee372b9b67b5",
+  "source": "rp2040_keyboard/urtlog-catalog.registry.policy",
+  "specSha256": "sha256:6cc6873d33c3d396cb598a7fdfef1d708d68704930d5a4c0bd87f8d93ed08afe",
+  "target": "rp2040_keyboard/generated/urtlog-catalog.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.poa/registry/v1"
+}
