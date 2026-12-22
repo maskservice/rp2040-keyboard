@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-020",
+  "summary": "Split the USB diagnosis of deploy.py into one method per check",
+  "workstream": "application",
+  "classification": {
+    "kind": "REFACTOR",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-020/**",
+    "VERSION",
+    "pyproject.toml",
+    "rp2040_keyboard/__init__.py",
+    "deploy.py",
+    "tests/test_deploy_usb_diagnosis.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
