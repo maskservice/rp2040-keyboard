@@ -42,14 +42,21 @@ def test_device_found_skips_the_label_check(diagnose):
 def test_device_missing_runs_every_check_in_order(diagnose):
     calls, out = diagnose({"lsusb": "Bus 1 Mouse\n", "ps": "root usb-storage\n"})
     assert calls == COMMANDS
-    order = ["❌ Nie znaleziono urządzenia RP2040", "Bus 1 Mouse", "❌ Nie znaleziono CIRCUITPY/RPI-RP2",
-             "❌ Brak etykiet", "root usb-storage", "PODSUMOWANIE DIAGNOZY"]
+    order = [
+        "❌ Nie znaleziono urządzenia RP2040",
+        "Bus 1 Mouse",
+        "❌ Nie znaleziono CIRCUITPY/RPI-RP2",
+        "❌ Brak etykiet",
+        "root usb-storage",
+        "PODSUMOWANIE DIAGNOZY",
+    ]
     positions = [out.index(text) for text in order]
     assert positions == sorted(positions)
 
 
 def test_unmounted_label_prints_selected_disk_details(diagnose):
-    _, out = diagnose({"ls": "RPI-RP2 -> ../../sda1\n"}, device="/dev/sda1", info="  IdLabel: RPI-RP2\n  Size: 1\n")
+    info = "  IdLabel: RPI-RP2\n  Size: 1\n"
+    _, out = diagnose({"ls": "RPI-RP2 -> ../../sda1\n"}, device="/dev/sda1", info=info)
     assert "Znaleziono etykietyty (ale nie zamontowane):\n      RPI-RP2 -> ../../sda1" in out
     assert "/dev/disk/by-label/CIRCUITPY -> /dev/sda1\n      IdLabel: RPI-RP2" in out
     assert "Size: 1" not in out
