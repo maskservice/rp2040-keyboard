@@ -687,31 +687,28 @@ class RP2040Deployer:
                 return [{'path': mounted, 'name': 'CIRCUITPY'}]
         return []
     
-    def _diagnose_usb_device(self):
-        """Diagnostyka urządzenia USB - sprawdza fizyczne połączenie."""
+    def _diagnose_usb_bus(self):
+        """Sprawdź czy RP2040 jest widoczne na USB."""
         print("   Sprawdzanie połączenia USB...")
-        
-        # Sprawdź czy RP2040 jest widoczne na USB
         try:
             result = subprocess.run(
-                ["lsusb"], 
-                capture_output=True, 
-                text=True, 
+                ["lsusb"],
+                capture_output=True,
+                text=True,
                 timeout=5
             )
-            
             rp2040_found = False
             for line in result.stdout.split('\n'):
-                if 'rp2040' in line.lower() or 'waveshare' in line.lower():
+                lowered = line.lower()
+                if 'rp2040' in lowered or 'waveshare' in lowered:
                     print(f"   ✅ Znaleziono urządzenie USB: {line.strip()}")
                     rp2040_found = True
-                elif 'circuitpython' in line.lower():
+                elif 'circuitpython' in lowered:
                     print(f"   ✅ Znaleziono CircuitPython: {line.strip()}")
                     rp2040_found = True
-                elif 'rpi-rp2' in line.lower():
+                elif 'rpi-rp2' in lowered:
                     print(f"   ✅ Znaleziono RPI-RP2: {line.strip()}")
                     rp2040_found = True
-            
             if not rp2040_found:
                 print("   ❌ Nie znaleziono urządzenia RP2040/CircuitPython na USB")
                 print("   💡 Sprawdź:")
@@ -719,99 +716,100 @@ class RP2040Deployer:
                 print("      - Czy dioda na RP2040 świeci?")
                 print("      - Czy port USB działa (spróbuj inny port/kabel)?")
                 print("      - Czy RP2040 jest uszkodzone?")
-                
-                # Pokaż ostatnie urządzenia USB dla diagnostyki
                 print("\n   Ostatnie urządzenia USB:")
                 for line in result.stdout.split('\n')[-5:]:
                     if line.strip():
                         print(f"      {line.strip()}")
-        
         except Exception as e:
             print(f"   ⚠️ Błąd sprawdzania USB: {e}")
-        
-        # Sprawdź urządzenia blokowe
+
+    def _diagnose_disk_labels(self):
+        """Sprawdź etykiety dysków CIRCUITPY/RPI-RP2 oraz szczegóły udisks."""
+        try:
+            label_result = subprocess.run(
+                ["ls", "-la", "/dev/disk/by-label/"],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            labels = [
+                line.strip()
+                for line in label_result.stdout.split('\n')
+                if 'circuitpy' in line.lower() or 'rpi-rp2' in line.lower()
+            ]
+            if labels:
+                print("   🔍 Znaleziono etykietyty (ale nie zamontowane):")
+                for label in labels:
+                    print(f"      {label}")
+            else:
+                print("   ❌ Brak etykiet CIRCUITPY/RPI-RP2")
+        except Exception:
+            pass
+
+        for label in ("RPI-RP2", "CIRCUITPY"):
+            device = self._find_device_by_label(label)
+            if device:
+                print(f"   🔍 /dev/disk/by-label/{label} -> {device}")
+                info = self._get_udisks_info(device)
+                if info:
+                    for line in info.splitlines():
+                        if any(key in line for key in ("IdLabel:", "PreferredDevice:", "MountPoints:", "HintAuto:", "IdType:")):
+                            print(f"      {line.strip()}")
+
+    def _diagnose_block_devices(self):
+        """Sprawdź urządzenia blokowe oraz (w razie braku) etykiety dysków."""
         print("\n   Sprawdzanie urządzeń blokowych...")
         try:
             result = subprocess.run(
-                ["lsblk", "-f"], 
-                capture_output=True, 
-                text=True, 
+                ["lsblk", "-f"],
+                capture_output=True,
+                text=True,
                 timeout=5
             )
-            
             circuitpy_found = False
             for line in result.stdout.split('\n'):
-                if 'circuitpy' in line.lower():
+                lowered = line.lower()
+                if 'circuitpy' in lowered:
                     print(f"   ✅ Znaleziono CIRCUITPY: {line.strip()}")
                     circuitpy_found = True
-                elif 'rpi-rp2' in line.lower():
+                elif 'rpi-rp2' in lowered:
                     print(f"   ✅ Znaleziono RPI-RP2: {line.strip()}")
                     circuitpy_found = True
-            
             if not circuitpy_found:
                 print("   ❌ Nie znaleziono CIRCUITPY/RPI-RP2 w systemie plików")
-                
-                # Sprawdź etykietyty dysków
-                try:
-                    label_result = subprocess.run(
-                        ["ls", "-la", "/dev/disk/by-label/"],
-                        capture_output=True,
-                        text=True,
-                        timeout=5
-                    )
-                    
-                    labels = []
-                    for line in label_result.stdout.split('\n'):
-                        if 'circuitpy' in line.lower() or 'rpi-rp2' in line.lower():
-                            labels.append(line.strip())
-                    
-                    if labels:
-                        print("   🔍 Znaleziono etykietyty (ale nie zamontowane):")
-                        for label in labels:
-                            print(f"      {label}")
-                    else:
-                        print("   ❌ Brak etykiet CIRCUITPY/RPI-RP2")
-                        
-                except Exception:
-                    pass
-
-                for label in ("RPI-RP2", "CIRCUITPY"):
-                    device = self._find_device_by_label(label)
-                    if device:
-                        print(f"   🔍 /dev/disk/by-label/{label} -> {device}")
-                        info = self._get_udisks_info(device)
-                        if info:
-                            for line in info.splitlines():
-                                if any(key in line for key in ("IdLabel:", "PreferredDevice:", "MountPoints:", "HintAuto:", "IdType:")):
-                                    print(f"      {line.strip()}")
-        
+                self._diagnose_disk_labels()
         except Exception as e:
             print(f"   ⚠️ Błąd sprawdzania urządzeń blokowych: {e}")
-        
-        # Sprawdź procesy systemowe
+
+    def _diagnose_usb_processes(self):
+        """Sprawdź procesy systemowe związane z USB/storage."""
         print("\n   Sprawdzanie procesów systemowych...")
         try:
             result = subprocess.run(
-                ["ps", "aux"], 
-                capture_output=True, 
-                text=True, 
+                ["ps", "aux"],
+                capture_output=True,
+                text=True,
                 timeout=5
             )
-            
-            usb_processes = []
-            for line in result.stdout.split('\n'):
-                if 'usb' in line.lower() and ('storage' in line.lower() or 'mount' in line.lower()):
-                    usb_processes.append(line.strip())
-            
+            usb_processes = [
+                line.strip()
+                for line in result.stdout.split('\n')
+                if 'usb' in line.lower() and ('storage' in line.lower() or 'mount' in line.lower())
+            ]
             if usb_processes:
                 print("   🔍 Procesy USB/storage:")
                 for proc in usb_processes[:3]:  # Pokaż max 3
                     print(f"      {proc}")
             else:
                 print("   ℹ️  Brak widocznych procesów USB/storage")
-        
         except Exception:
             pass
+
+    def _diagnose_usb_device(self):
+        """Diagnostyka urządzenia USB - sprawdza fizyczne połączenie."""
+        self._diagnose_usb_bus()
+        self._diagnose_block_devices()
+        self._diagnose_usb_processes()
         
         print("\n   📋 PODSUMOWANIE DIAGNOZY:")
         print("   1. Jeśli nie widzisz RP2040 w lsusb → problem fizyczny (kabel/port/urządzenie)")
