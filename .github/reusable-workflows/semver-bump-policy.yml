@@ -1,0 +1,62 @@
+name: SemVer bump policy (SEMVER-025 / SEMVER-026)
+
+on:
+  workflow_call:
+    inputs:
+      policy_ref:
+        description: Immutable commit SHA or ref of maskservice/.github checker
+        required: false
+        type: string
+        default: ""
+      base_ref:
+        description: Optional Git base SHA/ref override
+        required: false
+        type: string
+        default: ""
+      head_ref:
+        description: Optional Git head SHA/ref override
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  semver-bump-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out subject repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: subject
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out immutable SemVer bump checker
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: maskservice/.github
+          ref: ${{ inputs.policy_ref || github.workflow_sha || github.sha }}
+          path: policy
+          persist-credentials: false
+
+      - name: Enforce SEMVER-025 material bump & SEMVER-026 carrier sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="${{ inputs.base_ref }}"
+          if [[ -z "$BASE_SHA" ]]; then
+            BASE_SHA="${{ github.event.pull_request.base.sha || github.event.before || '' }}"
+          fi
+          HEAD_SHA="${{ inputs.head_ref }}"
+          if [[ -z "$HEAD_SHA" ]]; then
+            HEAD_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          fi
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            echo "Initial push without base SHA; checking SEMVER-026 carrier sync only."
+            python3 policy/semver/check_bump.py --root subject --base "$HEAD_SHA" --head "$HEAD_SHA"
+            exit 0
+          fi
+          python3 policy/semver/check_bump.py --root subject --base "$BASE_SHA" --head "$HEAD_SHA"
