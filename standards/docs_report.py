@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 DOCS_REVISION = "6f475fb223e7a259d514b5483fb0d62f0e80a46e"
-REPORT_REVISION = "3eafc9c212bbfd4060fe15b63eb97e4614725234"
+REPORT_REVISION = "2b6268fcefba3d48a178c025d71b98397a4bd8d2"
 ARTIFACTS = {
     "docs": {
         "docs/standard/" + name
@@ -23,6 +23,9 @@ ARTIFACTS = {
     },
     "report": {
         "operations/conformance.py",
+        "operations/acceptance_conformance.py",
+        "operations/local_conformance.py",
+        "operations/report_io.py",
         "models/report-manifest.schema.json",
         "models/acceptance.schema.json",
     },
