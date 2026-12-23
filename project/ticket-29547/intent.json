@@ -1,0 +1,90 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29547",
+  "summary": "Update the pinned report standard to 0.1.1",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-29547/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standards/docs_report.py",
+    "standards/report/models/acceptance.schema.json",
+    "standards/report/operations/acceptance_conformance.py",
+    "standards/report/operations/conformance.py",
+    "standards/report/operations/local_conformance.py",
+    "standards/report/operations/report_io.py",
+    "standards/standards-lock.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "600a09d7b259768266f3adace822f992d9b28f2d",
+    "targetBranch": "main",
+    "outcome": "The report standard is pinned at 0.1.1",
+    "nonGoals": [
+      "No change to the docs standard or to existing reports."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 7,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Copy the published files unchanged and pin their digests; 0.1.1 needs three helper modules next to conformance.py.",
+      "components": [
+        {
+          "name": "report-standard",
+          "paths": [
+            "standards/docs_report.py",
+            "standards/report/models/acceptance.schema.json",
+            "standards/report/operations/acceptance_conformance.py",
+            "standards/report/operations/conformance.py",
+            "standards/report/operations/local_conformance.py",
+            "standards/report/operations/report_io.py",
+            "standards/standards-lock.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 standards/docs_report.py"
+        ],
+        "evidence": "The standards check passes."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 standards/docs_report.py"
+        ],
+        "evidence": "The standards check passes."
+      }
+    ]
+  }
+}

@@ -32,15 +32,30 @@
     },
     {
       "id": "wellmanifest/report",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "published",
       "sourceRepository": "https://github.com/wellmanifest/report",
-      "sourceRevision": "3eafc9c212bbfd4060fe15b63eb97e4614725234",
+      "sourceRevision": "2b6268fcefba3d48a178c025d71b98397a4bd8d2",
       "artifacts": [
         {
           "sourcePath": "operations/conformance.py",
           "targetPath": "standards/report/operations/conformance.py",
-          "sha256": "9614c79e43aa78c4f01bce5796a20139fe0101db05527b4ab73c70e32dff1e93"
+          "sha256": "f867a42046340ecaecd5bb5ff7d968d9c407718a4c3a498ebeaafc35452f542a"
+        },
+        {
+          "sourcePath": "operations/acceptance_conformance.py",
+          "targetPath": "standards/report/operations/acceptance_conformance.py",
+          "sha256": "0c6a6fd7dc2d48535844fc40cd47a7f8e0aedb7a795f487949af7309b19bee2d"
+        },
+        {
+          "sourcePath": "operations/local_conformance.py",
+          "targetPath": "standards/report/operations/local_conformance.py",
+          "sha256": "968ad4bf825f0ad8d95f519a43c5a821b24393976786b673186811e57e9b4649"
+        },
+        {
+          "sourcePath": "operations/report_io.py",
+          "targetPath": "standards/report/operations/report_io.py",
+          "sha256": "83c306bbabef8dfdf048b97a4681e7ccf9f83038933d5577442b9a96bac2efad"
         },
         {
           "sourcePath": "models/report-manifest.schema.json",
@@ -50,7 +65,7 @@
         {
           "sourcePath": "models/acceptance.schema.json",
           "targetPath": "standards/report/models/acceptance.schema.json",
-          "sha256": "26fd284ee461896380df4e60ca1c20a5ebd584ab1120f79d91e92341bf0eb8c4"
+          "sha256": "b7e23049e41e84de9128c79e773943db39b3332b8e57f3e886a2d117178dc9b1"
         }
       ]
     }
