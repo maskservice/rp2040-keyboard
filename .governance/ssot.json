@@ -7,11 +7,11 @@
       "id": "wellmanifest/docs",
       "repository": "https://github.com/wellmanifest/docs",
       "version": "0.5.0",
-      "revision": "aa92136b4e94f48355c39fb206286aba024c6aa4",
+      "revision": "6f475fb223e7a259d514b5483fb0d62f0e80a46e",
       "contracts": [
         {
           "path": ".governance/docs.json",
-          "digest": "sha256:d7df5f4a397a98a469a4c9297c5753b4589af0beccadc6b04562e9166462d67a"
+          "digest": "sha256:6d9131b5df7e0c124fabdac87fc234a95f4a06ec7781e5fa206decd2191e1a73"
         },
         {
           "path": ".governance/wellmanifest/docs/docs/standard/check.py",

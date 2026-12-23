@@ -1,0 +1,23 @@
+{
+  "repository": "maskservice/rp2040-keyboard",
+  "requiredChecks": [
+    {
+      "name": "governance / remote lifecycle",
+      "workflowFile": ".github/workflows/new-project-governance.yml"
+    },
+    {
+      "name": "governance / enforce",
+      "workflowFile": ".github/workflows/new-project-governance.yml"
+    },
+    {
+      "name": "semver-bump-policy / semver-bump-policy",
+      "workflowFile": ".github/workflows/semver-bump-policy.yml"
+    },
+    {
+      "name": "standards / source-policy",
+      "workflowFile": ".github/workflows/worktree-policy.yml"
+    }
+  ],
+  "schema": "new-project.required-checks/v1",
+  "version": 1
+}
