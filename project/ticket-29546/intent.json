@@ -37,7 +37,8 @@
     "worktree-guard.yaml",
     "pyproject.toml",
     "VERSION",
-    "rp2040_keyboard/__init__.py"
+    "rp2040_keyboard/__init__.py",
+    "docs/BUGFIX/PANEL9_HUI_BUTTON_MAPPING.md"
   ],
   "forbiddenPaths": [
     "project/ticket-*/user-*.md"
@@ -101,7 +102,8 @@
             "pyproject.toml",
             "project/ticket-29546/**",
             "VERSION",
-            "rp2040_keyboard/__init__.py"
+            "rp2040_keyboard/__init__.py",
+            "docs/BUGFIX/PANEL9_HUI_BUTTON_MAPPING.md"
           ]
         },
         {

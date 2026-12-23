@@ -3,18 +3,18 @@
   "schema": "wellmanifest.docs/document/v2",
   "id": "panel9-hui-button-mapping",
   "kind": "bugfix",
-  "version": 1,
+  "version": 2,
   "title": "Wyrównanie mapowania przycisków SW1–SW9 płytki panel9 do układu HUI w C2004",
   "status": "proposed",
   "owner": "maskservice/rp2040-keyboard",
   "scope": "repository",
-  "updated": "2026-11-27",
+  "updated": "2026-12-23",
   "source_revision": "8202ad0d8cd768932757ec9c62a81c48fe5b27b1",
   "priority": "P1",
   "evidence": [
-    "viewer:artifacts/pcb/panel9.kicad_pcb@c910c61a83be8fee",
-    "c2004:packages/ui-components/src/test-hui.ts",
-    "rp2040-keyboard:tests/test_rp2040_keyboard.py"
+    "repo://maskservice/viewer/artifacts/pcb/panel9.kicad_pcb@c910c61a83be8fee",
+    "repo://maskservice/c2004/packages/ui-components/src/test-hui.ts",
+    "repo://maskservice/rp2040-keyboard/tests/test_rp2040_keyboard.py"
   ]
 }
 ---
