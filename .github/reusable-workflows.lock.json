@@ -1,0 +1,15 @@
+{
+  "schema": "new-project.reusable-workflows/v1",
+  "workflows": [
+    {
+      "uses": "maskservice/.github/.github/workflows/committed-policy.yml@b1ee98c9cca8070225a9ecf95ef804a5d3936782",
+      "sourceFile": ".github/reusable-workflows/committed-policy.yml",
+      "sourceSha256": "86f04c820fea303d02c1eaf54ac4ad19ca0bfa512d158e2c66cdd23d5aaf8915"
+    },
+    {
+      "uses": "maskservice/.github/.github/workflows/semver-bump-policy.yml@d6fe7d1c181b99a232d672189a4fc144af6a2302",
+      "sourceFile": ".github/reusable-workflows/semver-bump-policy.yml",
+      "sourceSha256": "925783d5eba96877ee70b4910418840e213288e9624c4f1c98ebc725151d1a63"
+    }
+  ]
+}
