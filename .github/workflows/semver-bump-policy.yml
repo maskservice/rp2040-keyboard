@@ -9,4 +9,7 @@ permissions:
 
 jobs:
   semver-bump-policy:
-    uses: maskservice/.github/.github/workflows/semver-bump-policy.yml@2489395a8ce82909f5fd1951d1348a05b6282415
+    uses: maskservice/.github/.github/workflows/semver-bump-policy.yml@d6fe7d1c181b99a232d672189a4fc144af6a2302
+    with:
+      # Without this the shared workflow looks for this repository's commit in maskservice/.github.
+      policy_ref: d6fe7d1c181b99a232d672189a4fc144af6a2302
