@@ -1,0 +1,182 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29546",
+  "summary": "Adopt new-project governance",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-29546/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/**",
+    ".githooks/**",
+    ".subactor/**",
+    ".cursor/rules/**",
+    ".aider.conf.yml",
+    ".cache",
+    ".gitattributes",
+    ".gitignore",
+    ".github/copilot-instructions.md",
+    ".github/workflows/new-project-governance.yml",
+    ".github/workflows/new-project-branch-hygiene.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "README.md",
+    "CHANGELOG.md",
+    "project.sh",
+    "project.bat",
+    "project/**",
+    "scripts/install-agent-hosts.sh",
+    "scripts/runtime.sh",
+    "wellmanifest_governance.py",
+    "worktree-guard.yaml",
+    "pyproject.toml",
+    "VERSION",
+    "rp2040_keyboard/__init__.py",
+    "docs/BUGFIX/PANEL9_HUI_BUTTON_MAPPING.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "6d3c92cec3b0fafaa2b3a3ef9d1adf56e733072f",
+    "targetBranch": "main",
+    "outcome": "maskservice/rp2040-keyboard is governed by the pinned new-project 0.20.184 package",
+    "nonGoals": [
+      "No change to code or tests.",
+      "No change to the OneDev profile."
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 60,
+    "budgets": {
+      "maxImplementationFiles": 15,
+      "maxAffectedComponents": 3,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Apply the published scaffold migration through the native bootstrap allocation and keep the repository rules in docs.",
+      "components": [
+        {
+          "name": "governance-package",
+          "paths": [
+            "project/TICKETS.md",
+            ".governance/**",
+            ".githooks/**",
+            ".subactor/**",
+            ".cursor/rules/**",
+            ".aider.conf.yml",
+            ".cache",
+            ".gitattributes",
+            ".gitignore",
+            ".github/copilot-instructions.md",
+            ".github/workflows/new-project-governance.yml",
+            ".github/workflows/new-project-branch-hygiene.yml",
+            "AGENTS.md",
+            "CLAUDE.md",
+            "GEMINI.md",
+            "project.sh",
+            "project.bat",
+            "project/**",
+            "scripts/install-agent-hosts.sh",
+            "scripts/runtime.sh",
+            "wellmanifest_governance.py",
+            "worktree-guard.yaml"
+          ]
+        },
+        {
+          "name": "baseline-files",
+          "paths": [
+            "CHANGELOG.md",
+            "TODO.md",
+            "pyproject.toml",
+            "project/ticket-29546/**",
+            "VERSION",
+            "rp2040_keyboard/__init__.py",
+            "docs/BUGFIX/PANEL9_HUI_BUTTON_MAPPING.md"
+          ]
+        },
+        {
+          "name": "readme",
+          "paths": [
+            "README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit; no runtime or data migration is performed."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "The governance check passes."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m pytest -q"
+        ],
+        "evidence": "The tests pass."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 standards/docs_report.py"
+        ],
+        "evidence": "The documentation check passes."
+      }
+    ],
+    "standardAdoption": {
+      "sourceRepository": "wellmanifest/new-project",
+      "fromRevision": null,
+      "toRevision": "36ed84ec43a5a38a227d37d2340ff2ba533d8058",
+      "managedTargetTakeovers": [
+        {
+          "path": ".cursor/rules/new-project-standard.mdc",
+          "baseDigest": "1de19cab840a6f958ee99d4b03cbeaf50080a5cea15c79d2b230f78a08da3049"
+        },
+        {
+          "path": ".github/copilot-instructions.md",
+          "baseDigest": "9b03970fc197006802390afd796605f38a1dee402baf31be346c27110b02b99b"
+        },
+        {
+          "path": ".governance/standard-packs.json",
+          "baseDigest": "927c9c2e87d1ce044728b8f46dc15d4d7631fc88ce6980d51babd1d702249f5c"
+        },
+        {
+          "path": "AGENTS.md",
+          "baseDigest": "81e9d041ca784a725298afd1a8894d09721fe604b1cbfb0403b46089553a6530"
+        },
+        {
+          "path": "CLAUDE.md",
+          "baseDigest": "7e62bab1ebe5fcf23040ea0137b5d1d3d0c108e77ba4086c69852949ff7426bb"
+        },
+        {
+          "path": "GEMINI.md",
+          "baseDigest": "70297005b349e4a5a46e2c37e973a87429ddbd462755cfc0a5372e6636975d66"
+        }
+      ]
+    }
+  }
+}

@@ -52,7 +52,7 @@
         },
         {
           "id": "wellmanifest/worktrees",
-          "minimumLevel": "S3"
+          "minimumLevel": "S2"
         },
         {
           "id": "wellmanifest/merge",
@@ -67,12 +67,8 @@
           "minimumLevel": "S3"
         },
         {
-          "id": "wellmanifest/logs",
-          "minimumLevel": "S3"
-        },
-        {
           "id": "wellmanifest/docs",
-          "minimumLevel": "S3"
+          "minimumLevel": "S2"
         }
       ]
     },
@@ -118,6 +114,10 @@
         {
           "id": "wellmanifest/validation-attestation",
           "minimumLevel": "S5"
+        },
+        {
+          "id": "wellmanifest/session-recovery",
+          "minimumLevel": "S3"
         }
       ]
     },
@@ -133,6 +133,17 @@
         {
           "id": "wellmanifest/merge",
           "minimumLevel": "S5"
+        }
+      ]
+    },
+    "embedded-fleet": {
+      "extends": [
+        "deployment"
+      ],
+      "requirements": [
+        {
+          "id": "wellmanifest/semver",
+          "minimumLevel": "S3"
         }
       ]
     }
@@ -226,6 +237,14 @@
       ]
     },
     {
+      "id": "wellmanifest/docs",
+      "owns": [
+        "documentation ownership",
+        "canonical document paths",
+        "documentation gate"
+      ]
+    },
+    {
       "id": "wellmanifest/poa",
       "owns": [
         "plan of action contract"
@@ -265,60 +284,23 @@
       ]
     },
     {
-      "id": "wellmanifest/ssot",
+      "id": "wellmanifest/session-recovery",
       "owns": [
-        "single source of truth",
-        "canonical standards lock",
-        "cross-system divergence classification"
+        "LLM session recovery",
+        "conversation storage resilience",
+        "host resumption protocol",
+        "session crash isolation",
+        "state rehydration"
       ]
     },
     {
-      "id": "wellmanifest/nohardcode",
+      "id": "wellmanifest/semver",
       "owns": [
-        "unhardcoding detection",
-        "dynamic replacement contracts",
-        "zero-literal policy"
-      ]
-    },
-    {
-      "id": "wellmanifest/dockuri",
-      "owns": [
-        "zero-cold-start URI invocation",
-        "URI pipeline chaining",
-        "dockuri IPC contracts"
-      ]
-    },
-    {
-      "id": "wellmanifest/nl-uri-dsl-llm",
-      "owns": [
-        "natural language to URI action mapping",
-        "process capsule gateway",
-        "conversational execution"
-      ]
-    },
-    {
-      "id": "wellmanifest/env-dsl",
-      "owns": [
-        "environment parameter definition",
-        "typed deployment bindings",
-        "config projection"
-      ]
-    },
-    {
-      "id": "wellmanifest/policy-dsl",
-      "owns": [
-        "deterministic policy DSL",
-        "policy evaluation IR",
-        "conformance gating"
-      ]
-    },
-    {
-      "id": "wellmanifest/reuse",
-      "owns": [
-        "cross-project code discovery",
-        "AST clone deduplication",
-        "continuous modularization",
-        "intent-based reuse execution"
+        "embedded semantic versioning",
+        "heterogeneous fleet release manifest",
+        "dual-build CI/CD",
+        "hardware safety contracts",
+        "A/B dual-bank OTA lifecycle"
       ]
     }
   ]
