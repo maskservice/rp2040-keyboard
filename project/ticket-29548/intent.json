@@ -1,0 +1,43 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29548",
+  "summary": "Sort imports in rp2040-keyboard (batch 1)",
+  "workstream": "application",
+  "classification": { "kind": "SERVICE", "priority": "P3", "origin": "health" },
+  "allowedPaths": [
+    "project/ticket-29548/**", "TODO.md", "project/TICKETS.md",
+    "rp2040_keyboard/__init__.py", "rp2040_keyboard/firmware/validator.py",
+    "rp2040_keyboard/hal_manager.py", "rp2040_keyboard/web/app.py",
+    "tests/test_all.py", "tests/test_rp2040_keyboard.py", "tests/test_web_e2e.py",
+    "tools/diagnostics/debug_ctrl_alt_7.py", "tools/diagnostics/gp29_test.py",
+    "tools/diagnostics/test_ctrl_shift_1_debug.py", "tools/diagnostics/test_key29_simple.py",
+    "tools/diagnostics/test_key7_simple.py", "tools/diagnostics/test_keyseq.py",
+    "tools/diagnostics/test_shortcuts.py"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [], "dependsOn": [], "conflictsWith": [], "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "9f8ca5042a6157294dd0d2b64ba4acad8b01b6b5", "targetBranch": "main",
+    "outcome": "All 14 Python files pass ruff I001 preserving Python >=3.8 compatibility and zero behavioral changes.",
+    "nonGoals": ["Skip UP006/UP045/UP017 (requires-python >=3.8).", "Skip tests/test_diagnose_usb_device.py (invalid Python 3.8 syntax check).", "No hardware or firmware behavior changes."],
+    "complexity": "L", "estimatedMinutes": 15,
+    "budgets": { "maxImplementationFiles": 14, "maxAffectedComponents": 3, "maxPublicInterfaceChanges": 0, "maxRuntimeDependencies": 0 },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Apply deterministic ruff I001 import sorting only in the 14 affected files.",
+      "components": [
+        { "name": "rp2040-keyboard", "paths": ["rp2040_keyboard/**"] },
+        { "name": "tests", "paths": ["tests/**"] },
+        { "name": "tools-diagnostics", "paths": ["tools/diagnostics/**"] }
+      ],
+      "responsibilityChanges": false, "interfaceChanges": [], "dataChanges": [],
+      "ui": { "impact": "none", "states": [], "evidence": [] },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      { "criterion": "AC-01", "commands": ["ruff check --no-cache --select I001 <14 files>"], "evidence": "All checks passed." },
+      { "criterion": "AC-02", "commands": ["./project/governance-check.sh"], "evidence": "GOV-PASS." }
+    ]
+  }
+}

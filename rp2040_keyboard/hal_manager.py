@@ -6,16 +6,17 @@ Zarządzanie konfiguracją HAL (Hardware Abstraction Layer)
 Synchronizacja z plikami TOML i generowanie konfiguracji dla firmware.
 """
 
+import json
 import os
+import shutil
 import sys
 import time
-import json
-import shutil
-import toml
-from pathlib import Path
+from dataclasses import asdict, dataclass
 from datetime import datetime
-from dataclasses import dataclass, asdict
-from typing import Dict, List, Optional, Any
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import toml
 
 # Dodaj ścieżkę do projektu
 sys.path.insert(0, str(Path(__file__).parent))

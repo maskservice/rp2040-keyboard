@@ -5,6 +5,7 @@ Uruchom na RP2040-Zero do testowania przycisku 7
 """
 
 import time
+
 import board
 import digitalio
 import usb_hid

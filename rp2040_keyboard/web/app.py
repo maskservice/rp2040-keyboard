@@ -17,10 +17,10 @@ from fastapi.responses import HTMLResponse
 
 # Import from firmware module
 from ..firmware import (
+    AVAILABLE_GPIOS,
     BOOT_PY,
     KEYCODES,
     MODIFIERS,
-    AVAILABLE_GPIOS,
     EncoderConfig,
     KeyConfig,
     PadConfig,

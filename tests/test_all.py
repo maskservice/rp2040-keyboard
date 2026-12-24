@@ -388,8 +388,9 @@ def test_validation_performance():
 @pytest.mark.asyncio
 async def test_api_default_config():
     """Test API - domyślna konfiguracja."""
-    from rp2040_keyboard.web.app import app
     from fastapi.testclient import TestClient
+
+    from rp2040_keyboard.web.app import app
     
     client = TestClient(app)
     response = client.get("/api/default")
@@ -403,8 +404,9 @@ async def test_api_default_config():
 @pytest.mark.asyncio
 async def test_api_validate_valid(valid_config):
     """Test API - walidacja poprawnej konfiguracji."""
-    from rp2040_keyboard.web.app import app
     from fastapi.testclient import TestClient
+
+    from rp2040_keyboard.web.app import app
     
     client = TestClient(app)
     response = client.post("/api/validate", json=valid_config.to_dict())
@@ -417,8 +419,9 @@ async def test_api_validate_valid(valid_config):
 @pytest.mark.asyncio
 async def test_api_validate_invalid(invalid_config):
     """Test API - walidacja niepoprawnej konfiguracji."""
-    from rp2040_keyboard.web.app import app
     from fastapi.testclient import TestClient
+
+    from rp2040_keyboard.web.app import app
     
     client = TestClient(app)
     response = client.post("/api/validate", json=invalid_config.to_dict())
@@ -431,8 +434,9 @@ async def test_api_validate_invalid(invalid_config):
 @pytest.mark.asyncio
 async def test_api_generate_code(valid_config):
     """Test API - generowanie kodu."""
-    from rp2040_keyboard.web.app import app
     from fastapi.testclient import TestClient
+
+    from rp2040_keyboard.web.app import app
     
     client = TestClient(app)
     response = client.post("/api/generate", json=valid_config.to_dict())
@@ -448,8 +452,9 @@ async def test_api_generate_code(valid_config):
 @pytest.mark.asyncio
 async def test_api_keycodes():
     """Test API - pobieranie dostępnych kodów."""
-    from rp2040_keyboard.web.app import app
     from fastapi.testclient import TestClient
+
+    from rp2040_keyboard.web.app import app
     
     client = TestClient(app)
     response = client.get("/api/keycodes")

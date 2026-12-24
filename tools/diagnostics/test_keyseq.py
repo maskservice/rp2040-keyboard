@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Simple key sequence tester - shows raw bytes received"""
 
-import sys
-import tty
-import termios
-import signal
 import select
+import signal
+import sys
+import termios
+import tty
+
 
 def main():
     old_settings = termios.tcgetattr(sys.stdin)

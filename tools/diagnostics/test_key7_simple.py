@@ -5,6 +5,7 @@ ale z debugowaniem dla przycisku 7 (Ctrl+Alt+7)
 """
 
 import time
+
 import board
 import digitalio
 import usb_hid

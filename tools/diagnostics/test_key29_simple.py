@@ -5,6 +5,7 @@ Sprawdza czy przycisk 9 działa poprawnie na GP29
 """
 
 import time
+
 import board
 import digitalio
 import usb_hid

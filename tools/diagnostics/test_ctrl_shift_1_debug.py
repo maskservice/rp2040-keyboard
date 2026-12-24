@@ -5,6 +5,7 @@ Uruchom na komputerze (nie na RP2040) do testowania HID
 """
 
 import time
+
 import board
 import digitalio
 import usb_hid
