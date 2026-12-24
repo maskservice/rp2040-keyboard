@@ -1,0 +1,33 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29549",
+  "summary": "Sort imports in boot-monitor and deploy scripts",
+  "workstream": "application",
+  "classification": { "kind": "SERVICE", "priority": "P3", "origin": "health" },
+  "allowedPaths": [
+    "project/ticket-29549/**", "TODO.md", "project/TICKETS.md",
+    "boot-monitor.py", "deploy.py"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [], "dependsOn": [], "conflictsWith": [], "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "977f73633b6419d7ef78e2b93f84a5ea42ae18bb", "targetBranch": "main",
+    "outcome": "boot-monitor.py and deploy.py pass ruff I001 preserving Python >=3.8 compatibility and zero behavioral changes.",
+    "nonGoals": ["No hardware, deployment, or runtime changes."],
+    "complexity": "XS", "estimatedMinutes": 5,
+    "budgets": { "maxImplementationFiles": 2, "maxAffectedComponents": 1, "maxPublicInterfaceChanges": 0, "maxRuntimeDependencies": 0 },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Apply deterministic ruff I001 import sorting in boot-monitor.py and deploy.py.",
+      "components": [{ "name": "root-scripts", "paths": ["boot-monitor.py", "deploy.py"] }],
+      "responsibilityChanges": false, "interfaceChanges": [], "dataChanges": [],
+      "ui": { "impact": "none", "states": [], "evidence": [] },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      { "criterion": "AC-01", "commands": ["ruff check --no-cache --select I001 boot-monitor.py deploy.py"], "evidence": "All checks passed." },
+      { "criterion": "AC-02", "commands": ["./project/governance-check.sh"], "evidence": "GOV-PASS." }
+    ]
+  }
+}

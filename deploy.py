@@ -5,22 +5,21 @@ RP2040 Keyboard Auto-Deployer
 Automatyczne pobieranie bibliotek i deployment na urządzenie CircuitPython.
 """
 
+import errno
+import json
 import os
+import shutil
+import subprocess
 import sys
 import time
-import json
-import shutil
-import errno
-import zipfile
 import urllib.request
-import subprocess
-from pathlib import Path
+import zipfile
 from datetime import datetime
+from pathlib import Path
 
 # Dodaj ścieżkę do projektu
 sys.path.insert(0, str(Path(__file__).parent))
 
-from rp2040_keyboard.hal_manager import HALConfigManager
 from rp2040_keyboard.firmware.manifest import (
     FIRMWARE_FILE,
     build_manifest,
@@ -30,6 +29,8 @@ from rp2040_keyboard.firmware.manifest import (
     verify_manifest,
     write_manifest,
 )
+from rp2040_keyboard.hal_manager import HALConfigManager
+
 
 class RP2040Deployer:
     def __init__(self):
@@ -967,8 +968,7 @@ class RP2040Deployer:
         
         # Wygeneruj firmware z aktualnej konfiguracji HAL
         try:
-            from rp2040_keyboard.firmware import generate_code_py
-            from rp2040_keyboard.firmware import BOOT_PY
+            from rp2040_keyboard.firmware import BOOT_PY, generate_code_py
             
             # Pobierz aktualną konfigurację z HAL
             config = self.hal_manager.get_current_config()
