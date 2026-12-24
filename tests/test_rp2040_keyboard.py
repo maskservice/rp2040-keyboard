@@ -389,6 +389,7 @@ def test_deployer_defaults_no_backup_and_mounts_unmounted_boot_device(monkeypatc
 
 def test_web_create_app_contract():
     from fastapi.testclient import TestClient
+
     from rp2040_keyboard.web import app, create_app
 
     first = create_app()

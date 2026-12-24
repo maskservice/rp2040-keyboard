@@ -7,6 +7,7 @@ Validates GPIO conflicts and parameter ranges.
 
 from .generator import AVAILABLE_GPIOS, KEYCODES, VALID_MODIFIER_VALUES, PadConfig, modifier_tokens
 
+
 def validate_config(config: PadConfig) -> tuple[bool, list[str]]:
     """Waliduje konfigurację pod kątem konfliktów GPIO i poprawności parametrów."""
     errors = []

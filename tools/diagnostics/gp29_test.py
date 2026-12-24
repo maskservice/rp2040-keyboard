@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """GP29 specific key sequence tester for Ctrl+Alt combinations"""
 
-import sys
-import tty
-import termios
-import signal
 import select
+import signal
+import sys
+import termios
+import tty
+
 
 def main():
     old_settings = termios.tcgetattr(sys.stdin)

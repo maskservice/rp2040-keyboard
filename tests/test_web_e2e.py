@@ -8,7 +8,6 @@ from pathlib import Path
 import httpx
 import pytest
 
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 APP_MODULE = "rp2040_keyboard.web.app:app"
 HOST = "127.0.0.1"
