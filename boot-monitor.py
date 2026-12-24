@@ -8,10 +8,10 @@ podłączanych urządzeń RP2040-One i automatycznego deploymentu.
 """
 
 import os
-import sys
-import time
 import signal
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 # Dodaj ścieżkę do skryptu deploy.py
@@ -19,6 +19,7 @@ SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from deploy import RP2040Deployer
+
 
 class BootMonitor:
     def __init__(self):
