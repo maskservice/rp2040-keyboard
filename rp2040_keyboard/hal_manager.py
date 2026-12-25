@@ -210,7 +210,7 @@ class HALConfigManager:
         try:
             with open(self.sync_file, 'r') as f:
                 return json.load(f)
-        except:
+        except (OSError, json.JSONDecodeError, ValueError):
             return {}
     
     def save_sync_state(self, state: Dict[str, Any]):

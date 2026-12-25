@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29550",
+  "summary": "Replace bare excepts and fix Python 3.8 with syntax in test",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-29550/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "deploy.py",
+    "rp2040_keyboard/hal_manager.py",
+    "tests/test_diagnose_usb_device.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
