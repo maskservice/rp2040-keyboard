@@ -630,7 +630,7 @@ class RP2040Deployer:
                 try:
                     remaining_size = dest_path.stat().st_size
                     print(f"   Rozmiar: {remaining_size:,} bytes")
-                except:
+                except OSError:
                     pass
             
             print()
@@ -844,7 +844,7 @@ class RP2040Deployer:
                     content = boot_out_txt.read_text().lower()
                     if "circuitpython" in content:
                         return True
-                except:
+                except (OSError, UnicodeDecodeError):
                     pass
             
             # Jeśli istnieje code.py lub boot.py, to prawdopodobnie CircuitPython
@@ -858,11 +858,11 @@ class RP2040Deployer:
                     content = info_txt.read_text().lower()
                     if "circuitpython" in content:
                         return True
-                except:
+                except (OSError, UnicodeDecodeError):
                     pass
                     
             return False
-        except:
+        except Exception:
             return False
     
     def download_library(self, url, extract_to):

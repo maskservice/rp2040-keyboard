@@ -54,11 +54,9 @@ def test_diagnose_usb_device_missing_checks_labels_and_udisks(capsys) -> None:
         assert timeout == 5
         return responses[tuple(cmd)]
 
-    with (
-        patch("deploy.subprocess.run", side_effect=fake_run) as run_mock,
-        patch.object(deployer, "_find_device_by_label", side_effect=lambda label: "/dev/sda1" if label == "CIRCUITPY" else None),
-        patch.object(deployer, "_get_udisks_info", return_value="IdLabel: CIRCUITPY\nMountPoints: /media/CIRCUITPY\n"),
-    ):
+    with patch("deploy.subprocess.run", side_effect=fake_run) as run_mock, \
+            patch.object(deployer, "_find_device_by_label", side_effect=lambda label: "/dev/sda1" if label == "CIRCUITPY" else None), \
+            patch.object(deployer, "_get_udisks_info", return_value="IdLabel: CIRCUITPY\nMountPoints: /media/CIRCUITPY\n"):
         deployer._diagnose_usb_device()
 
     assert [tuple(call.args[0]) for call in run_mock.call_args_list] == [
