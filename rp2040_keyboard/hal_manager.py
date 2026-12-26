@@ -425,7 +425,7 @@ class HALConfigManager:
             shutil.copy2(self.hal_config_file, backup_file)
             print(f"✅ Backup utworzony: {backup_file}")
         else:
-            print(f"⚠️ Brak pliku konfiguracyjnego do backupu")
+            print("⚠️ Brak pliku konfiguracyjnego do backupu")
         
         return backup_file
 
