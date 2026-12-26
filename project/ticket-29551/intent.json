@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29551",
+  "summary": "Remove unused stdlib imports in boot-monitor, deploy, and hal_manager",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-29551/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "boot-monitor.py",
+    "deploy.py",
+    "rp2040_keyboard/hal_manager.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
