@@ -353,7 +353,7 @@ class HALConfigManager:
             with open(profile_file, 'r', encoding='utf-8') as f:
                 return toml.load(f)
         except Exception as e:
-            raise ValueError(f"Error loading profile {profile_name}: {e}")
+            raise ValueError(f"Error loading profile {profile_name}: {e}") from e
     
     def save_profile(self, profile_name: str, config: Dict[str, Any]):
         """Zapisz profil HAL."""
