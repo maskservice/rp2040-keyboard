@@ -7,11 +7,8 @@ Synchronizacja z plikami TOML i generowanie konfiguracji dla firmware.
 """
 
 import json
-import os
 import shutil
 import sys
-import time
-from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional

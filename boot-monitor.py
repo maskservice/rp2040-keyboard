@@ -7,9 +7,7 @@ Uruchamiane automatycznie przy starcie systemu do monitorowania
 podłączanych urządzeń RP2040-One i automatycznego deploymentu.
 """
 
-import os
 import signal
-import subprocess
 import sys
 import time
 from pathlib import Path

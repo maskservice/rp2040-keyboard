@@ -6,7 +6,6 @@ Automatyczne pobieranie bibliotek i deployment na urządzenie CircuitPython.
 """
 
 import errno
-import json
 import os
 import shutil
 import subprocess
