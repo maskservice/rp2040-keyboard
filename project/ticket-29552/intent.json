@@ -1,0 +1,26 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-29552",
+  "summary": "Remove 15 redundant f-string prefixes (F541)",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-29552/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "deploy.py",
+    "rp2040_keyboard/hal_manager.py",
+    "tools/diagnostics/test_key7_simple.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

@@ -88,8 +88,8 @@ encoder_sw_last_change = 0
 # =============================================================================
 
 print("RP2040 HID Keypad + Mouse - DEBUG VERSION")
-print(f"Klawisze: 9x (Ctrl+Alt+1..Ctrl+Alt+9)")
-print(f"Enkoder: scroll góra/dół + middle-click")
+print("Klawisze: 9x (Ctrl+Alt+1..Ctrl+Alt+9)")
+print("Enkoder: scroll góra/dół + middle-click")
 print("SZCZEGÓŁOWY DEBUG DLA PRZYCISKU 7 (Ctrl+Alt+7)")
 
 while True:
@@ -106,11 +106,11 @@ while True:
 
                 # Specjalny debug dla przycisku 7 (Ctrl+Alt+7)
                 if i == 6:  # Indeks 6 to 7. klawisz
-                    print(f"\n=== DEBUG PRZYCISK 7 (GP7) ===")
+                    print("\n=== DEBUG PRZYCISK 7 (GP7) ===")
                     print(f"Czas: {now}ms")
                     print(f"Stan pinu: {current} (False=wciśnięty)")
                     print(f"Keycode: {key['keycode']}")
-                    print(f"Oczekiwane: Ctrl+Alt+7")
+                    print("Oczekiwane: Ctrl+Alt+7")
                     
                     if not current:  # Wciśnięcie (falling edge)
                         print("→ WCIŚNIĘCIE: wysyłanie Ctrl+Alt+7")

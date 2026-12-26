@@ -625,7 +625,7 @@ class RP2040Deployer:
                 print("✅ Plik UF2 zniknął - RP2040 odczytał firmware")
                 uf2_disappeared = True
             else:
-                print(f"⚠️ Plik UF2 nadal widoczny na RPI-RP2")
+                print("⚠️ Plik UF2 nadal widoczny na RPI-RP2")
                 try:
                     remaining_size = dest_path.stat().st_size
                     print(f"   Rozmiar: {remaining_size:,} bytes")
@@ -953,10 +953,10 @@ class RP2040Deployer:
                     shutil.rmtree(hid_dest)
                 shutil.copytree(hid_files[0], hid_dest)
                 self._sync_path(hid_dest)
-                print(f"✓ Skopiowano adafruit_hid")
+                print("✓ Skopiowano adafruit_hid")
         
         # rotaryio jest wbudowane w CircuitPython, nie trzeba kopiować
-        print(f"✓ rotaryio jest wbudowane w CircuitPython")
+        print("✓ rotaryio jest wbudowane w CircuitPython")
         
         # Skopiuj firmware
         firmware_dir = self.project_root / "rp2040_keyboard" / "firmware"
@@ -978,15 +978,15 @@ class RP2040Deployer:
             
             # Zapisz wygenerowane pliki
             self._write_text_verified(device_path / "code.py", generated_code, "code.py")
-            print(f"✓ Wygenerowano code.py z konfiguracji HAL")
+            print("✓ Wygenerowano code.py z konfiguracji HAL")
             
             self._write_text_verified(device_path / "boot.py", generated_boot, "boot.py")
-            print(f"✓ Wygenerowano boot.py")
+            print("✓ Wygenerowano boot.py")
             
             # Wymusz zapis na dysk USB
             self._sync_path(device_path / "boot.py")
             self._sync_path(device_path / "code.py")
-            print(f"✓ Zsynchronizowano zapis na urządzenie")
+            print("✓ Zsynchronizowano zapis na urządzenie")
             self._write_deployment_manifest(
                 device_path, config, generated_code, generated_boot
             )
@@ -1008,11 +1008,11 @@ class RP2040Deployer:
                     end = boot_content.find("'''", start)
                     boot_code = boot_content[start:end]
                     self._write_text_verified(device_path / "boot.py", boot_code, "boot.py")
-                    print(f"✓ Skopiowano boot.py")
+                    print("✓ Skopiowano boot.py")
             
             if code_src.exists():
                 self._copy_file_verified(code_src, device_path / "code.py", "code.py")
-                print(f"✓ Skopiowano code.py")
+                print("✓ Skopiowano code.py")
 
             self._sync_path(device_path / "boot.py")
             self._sync_path(device_path / "code.py")
@@ -1029,7 +1029,7 @@ class RP2040Deployer:
             except Exception as manifest_exc:
                 print(f"⚠️ Nie zapisano firmware.json: {manifest_exc}")
         
-        print(f"🎉 Deployment zakończony!")
+        print("🎉 Deployment zakończony!")
         return True
 
     def _write_deployment_manifest(self, device_path, config, code_text, boot_text):
@@ -1093,7 +1093,7 @@ class RP2040Deployer:
         lib_src = Path(device_path) / "lib"
         if lib_src.exists():
             shutil.copytree(lib_src, backup_dir / "lib")
-            print(f"✓ Zbackupowano lib/")
+            print("✓ Zbackupowano lib/")
     
     def auto_deploy(self):
         """Automatyczny deployment."""
